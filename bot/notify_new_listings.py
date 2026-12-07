@@ -14,11 +14,6 @@ from pathlib import Path
 import advisor
 from notify import alert, send_card
 
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:  # pragma: no cover - Python 3.11 in Actions always has zoneinfo
-    ZoneInfo = None
-
 ROOT = Path(__file__).resolve().parents[1]  # repo root (this file lives in bot/)
 STATE_FILE = ROOT / "data" / "state.json"
 CONFIG_FILE = ROOT / "config" / "search_config.json"
@@ -32,16 +27,6 @@ def load(path: Path, default):
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
     except Exception:
         return default
-
-
-def format_et(value):
-    try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        if ZoneInfo:
-            return dt.astimezone(ZoneInfo("America/New_York")).strftime("%B %-d, %Y %-I:%M %p %Z")
-        return dt.astimezone(timezone.utc).strftime("%B %-d, %Y %-I:%M %p UTC")
-    except Exception:
-        return value
 
 
 def main():

@@ -1,10 +1,10 @@
 # PokePing
 
-A personal Pokémon TCG restock alert bot for North Jersey. It watches Target, Walmart, Best Buy, GameStop and Pokémon Center, pings Discord when something is really in stock, says what the price means against live TCGplayer data, and shows the stores near home on a map.
+A personal Pokémon TCG restock alert bot for southern New Mexico — Tularosa, Alamogordo and Las Cruces. It watches Target, Walmart, Best Buy, GameStop and Pokémon Center, pings Discord when something is really in stock, says what the price means against live TCGplayer data, and shows the stores near home on a map.
 
-It exists to help a collector get product at fair prices ahead of resellers: confirmed restock alerts within about a minute, a price check so you know whether a listing is a good deal, the nearest open store, and a route for the school-day sweep.
+It exists to help a collector get product at fair prices ahead of resellers: confirmed restock alerts within about a minute, a price check so you know whether a listing is a good deal, the nearest open store, and a route around the Las Cruces shops.
 
-Site: <https://poncema4.github.io/pokemon-alert-bot/> (Map, Route, 30th guide).
+Site: <https://flappeningtrappening-art.github.io/Wild-PokeDrop-Appears/> (Map, Route, ETBs, 30th guide). `map_url` in `config/search_config.json` is the address every alert links to.
 
 ## How an alert is decided
 
@@ -51,10 +51,10 @@ A retailer that cannot be read looks exactly like "nothing in stock", so each ru
 ## The site (`docs/`, served by GitHub Pages)
 
 - **Map**: live online hits (one compact row each, with price and nearest store), stores sorted by distance from home, click a card to zoom to its pin, closed stores in red, status lamps for each retailer.
-- **Route**: the fixed school-day sweep with real road miles and drive minutes (OSRM), live open/closed status and weekly hours.
+- **Route**: the fixed Las Cruces run with real road miles and drive minutes (OSRM), live open/closed status and weekly hours.
 - **30th guide**: every 30th Celebration product with live TCGplayer market price, premium over MSRP, target buy price, verdict, and the real top chase cards.
 
-Open/closed comes from each store's weekly schedule in `docs/stores.json` (`hours`, with `hours_source` and `hours_checked`), read in Eastern time by one shared reader in `docs/js/common.js`; the pages re-read the clock every 15 seconds so a store flips at its opening and closing minute. A store whose schedule cannot be read shows "Hours?", never "Open".
+Open/closed comes from each store's weekly schedule in `docs/stores.json` (`hours`, with `hours_source` and `hours_checked`), read in Mountain time by one shared reader in `docs/js/common.js`; the pages re-read the clock every 15 seconds so a store flips at its opening and closing minute. A store whose schedule cannot be read shows "Hours?", never "Open".
 
 **Add to cart links.** Walmart's is built from the item id in the product URL. Best Buy's needs the 7-digit SKU (its product codes such as `JJG2TL8XCJ` are rejected as "Invalid SKU"): the browser reader takes it from the page and the watcher remembers it in `state.json`; `bestbuy_skus` in `config/search_config.json` holds the ones verified against Best Buy's own `/sku/` pages. Target, GameStop and Pokémon Center publish no such link, so their alerts use the product page's own button.
 

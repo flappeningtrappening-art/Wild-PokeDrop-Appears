@@ -189,10 +189,11 @@ def age_text(iso, now=None):
     return f"updated {minutes // 60} h ago"
 
 
-def eastern(iso):
+def mountain(iso):
+    """The alert's time in Mountain time, matching the stores' posted hours."""
     try:
         from zoneinfo import ZoneInfo
-        return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%-I:%M %p %Z")
+        return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo("America/Denver")).strftime("%-I:%M %p %Z")
     except Exception:
         return iso
 
@@ -202,7 +203,7 @@ def build_card(retailer, kind, title, url, map_url, detected_at, signal, price, 
     now = now or datetime.now(timezone.utc)
     return {
         "retailer": RETAILER_NAMES.get(retailer, retailer), "kind": kind, "title": title, "url": url, "map_url": map_url,
-        "detected": eastern(detected_at), "timestamp": detected_at, "signal": signal, "price": price, "msrp": msrp, "ping": ping,
+        "detected": mountain(detected_at), "timestamp": detected_at, "signal": signal, "price": price, "msrp": msrp, "ping": ping,
         "market": market, "market_age": age_text(market["updated_at"], now) if market else "",
         "market_url": f"https://www.tcgplayer.com/product/{market['product_id']}" if market else "",
         "verdict": verdict(price, msrp, market["market"] if market else None),

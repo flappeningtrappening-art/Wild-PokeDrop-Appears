@@ -4,12 +4,12 @@
   const COLORS = { target: "#e4352b", walmart: "#2d8cf0", bestbuy: "#4f6bed", gamestop: "#c9ced6", pokemoncenter: "#ffd23f", lgs: "#d99a2b" };
   const $ = (id) => document.getElementById(id);
 
-  let home = [40.797211, -74.125219]; // replaced by stores.json -> home as soon as it loads
+  let home = [33.073973, -106.018602]; // replaced by stores.json -> home as soon as it loads
   let origin = home, usingGps = false;
   let stores = [], alerts = [], health = {}, filter = "all", selected = null, homeMarker = null;
   const markers = new Map();
 
-  const map = L.map("map", { zoomControl: true }).setView(home, 12);
+  const map = L.map("map", { zoomControl: true }).setView(home, 10);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
 
   function placeHome() {

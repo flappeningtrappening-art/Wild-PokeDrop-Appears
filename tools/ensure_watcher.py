@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HEALTH_FILE = ROOT / "docs" / "health.json"
 STALE_AFTER_MINUTES = 25  # the watcher commits every ~5 min; a hand-over gap is a few minutes
 DOWN_LABEL, DRILL_LABEL = "watcher-down", "watcher-drill"
-USER_AGENT = "pokeping-watchdog/1.0 (personal project, github.com/poncema4/pokemon-alert-bot)"
+USER_AGENT = "pokeping-watchdog/1.0 (personal project)"
 WATCHER_EVENTS = ("schedule", "workflow_dispatch")
 LIVE_STATUSES = ("in_progress", "queued", "pending", "waiting", "requested")
 

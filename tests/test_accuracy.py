@@ -65,10 +65,10 @@ def test_route_integrity():
     assert route_match, "route node list missing"
     ids = re.findall(r"'([^']+)'", route_match.group(1))
     ids.append(end_match.group(1))
-    assert ids[-1] == "walmart-kearny"
+    assert ids[-1] == "walmart-las-cruces-valley"
     assert len(ids) == len(set(ids))
     assert all(i in store_ids for i in ids)
-    assert len(ids) == 11
+    assert len(ids) == 8
     assert "South Orange" not in route
     assert "exactPriority" not in route
     assert "withinIds" not in route
@@ -78,10 +78,10 @@ def test_route_integrity():
 
 def test_store_pins_are_geocoded_and_plausible():
     stores = json.loads((ROOT / "docs" / "stores.json").read_text(encoding="utf-8"))["stores"]
-    assert len(stores) >= 18
+    assert len(stores) >= 12
     for store in stores:
         lat, lng = store["lat"], store["lng"]
-        assert 40.4 < lat < 41.2 and -74.5 < lng < -73.6, f"{store['id']} is outside the North Jersey / NYC area"
+        assert 31.7 < lat < 33.4 and -107.4 < lng < -105.3, f"{store['id']} is outside the Tularosa / Alamogordo / Las Cruces area"
         # Hand-rounded pins like 40.76,-74.158 are what put markers hundreds of feet off the building.
         assert all(abs(round(v, 3) - v) > 1e-9 for v in (lat, lng)), f"{store['id']} has a rounded pin"
         assert store.get("pin_source", "").startswith(("nominatim:", "osm-poi:")), f"{store['id']} pin was not verified against OpenStreetMap"
@@ -93,14 +93,21 @@ def test_store_pins_are_geocoded_and_plausible():
         p = math.radians
         x = math.sin(p(b[0] - a[0]) / 2) ** 2 + math.cos(p(a[0])) * math.cos(p(b[0])) * math.sin(p(b[1] - a[1]) / 2) ** 2
         return 2 * 3958.8 * math.asin(math.sqrt(x)) * 5280
-    # GameStop Kearny's street address geocodes onto the Taco Bell next door; the pin must sit on the GameStop's own OpenStreetMap record.
-    gamestop = (by_id["gamestop-kearny"]["lat"], by_id["gamestop-kearny"]["lng"])
-    assert feet(gamestop, (40.748610, -74.135150)) < 60, "GameStop Kearny must sit on the GameStop record"
-    assert feet(gamestop, (40.749201, -74.134908)) > 150, "...and not on the Taco Bell the address resolves to"
-    for chain in ("target", "walmart", "bestbuy", "gamestop"):
-        for store in stores:
-            if store["retailer"] == chain and store["id"] != "gamestop-lyndhurst":
-                assert store["pin_source"].startswith("osm-poi:"), f"{store['id']} should use the chain's own OpenStreetMap record"
+    # A copy-pasted pin is how a store ends up on the wrong corner: no two shops may share one.
+    pins = [(s["lat"], s["lng"]) for s in stores]
+    assert len(set(pins)) == len(pins), "two stores share the same pin"
+    # Each pin must sit in its own town, not merely somewhere in New Mexico.
+    ALAMOGORDO = {"walmart-alamogordo", "gamestop-alamogordo", "zia-alamogordo", "rocket-city-gaming"}
+    for store in stores:
+        bounds = (32.85, -106.00, 32.95, -105.88) if store["id"] in ALAMOGORDO else (32.26, -106.80, 32.38, -106.72)
+        low_lat, low_lng, high_lat, high_lng = bounds
+        assert low_lat < store["lat"] < high_lat and low_lng < store["lng"] < high_lng, f"{store['id']} is not pinned in its own town"
+    # Independent check that the two Alamogordo chains are the short hop apart they are on the ground.
+    assert feet((by_id["walmart-alamogordo"]["lat"], by_id["walmart-alamogordo"]["lng"]), (by_id["gamestop-alamogordo"]["lat"], by_id["gamestop-alamogordo"]["lng"])) < 2640
+    # The big-box pins come from each chain's own OpenStreetMap record; the two GameStops have no OSM record and use the address point.
+    for store in stores:
+        if store["retailer"] in ("target", "walmart", "bestbuy"):
+            assert store["pin_source"].startswith("osm-poi:"), f"{store['id']} should use the chain's own OpenStreetMap record"
 
 
 def _page_html(name):
@@ -184,12 +191,12 @@ def test_home_is_hard_set_and_distances_use_it():
         p = math.radians
         x = math.sin(p(c - a) / 2) ** 2 + math.cos(p(a)) * math.cos(p(c)) * math.sin(p(d - b) / 2) ** 2
         return 2 * 3958.8 * math.asin(math.sqrt(x))
-    assert miles(home["lat"], home["lng"], 40.797211, -74.125219) < 0.02, "home must be the geocoded address point"
-    assert home["pin_source"].startswith("us-census-geocoder:") and home["name"] == "Home"
-    # Independent distances (computed by hand from the pins): the nearest stores are the Lyndhurst shops, Target Kearny is farther.
-    assert 0.8 < miles(home["lat"], home["lng"], stores["east-coast-connection"]["lat"], stores["east-coast-connection"]["lng"]) < 1.1
-    assert 2.6 < miles(home["lat"], home["lng"], stores["target-kearny"]["lat"], stores["target-kearny"]["lng"]) < 3.2
-    assert "40.7884" not in (ROOT / "docs" / "js" / "map.js").read_text(encoding="utf-8") + _page_html("route.html"), "the old town-centre pin must be gone everywhere"
+    assert miles(home["lat"], home["lng"], 33.073973, -106.018602) < 0.02, "home must be the geocoded Tularosa point"
+    assert home["pin_source"].startswith(("us-census-geocoder:", "nominatim:")) and home["name"] == "Home"
+    # Independent distances (computed by hand from the pins): Alamogordo is the nearest town; Las Cruces is a long drive.
+    assert 12.0 < miles(home["lat"], home["lng"], stores["walmart-alamogordo"]["lat"], stores["walmart-alamogordo"]["lng"]) < 14.5
+    assert 60.0 < miles(home["lat"], home["lng"], stores["target-las-cruces"]["lat"], stores["target-las-cruces"]["lng"]) < 78.0
+    assert "40.797211" not in (ROOT / "docs" / "js" / "map.js").read_text(encoding="utf-8") + _page_html("route.html"), "the old North Jersey pin must be gone everywhere"
 
 
 def test_phone_rules_on_every_page():
@@ -1335,7 +1342,7 @@ def test_price_verdicts():
 
 def _card(price=84.99, **over):
     market = {"market": 75.58, "updated_at": "2026-10-04T15:56:00+00:00", "product_id": 692947}
-    card = advisor.build_card("gamestop", "stock", "Pokemon TCG: Pitch Black Elite Trainer Box", PB_URL, "https://poncema4.github.io/pokemon-alert-bot/", "2026-10-04T16:00:00+00:00", "page", price, 49.99, market, ping=True, now=datetime(2026, 10, 4, 16, 0, tzinfo=timezone.utc))
+    card = advisor.build_card("gamestop", "stock", "Pokemon TCG: Pitch Black Elite Trainer Box", PB_URL, "https://example.test/map/", "2026-10-04T16:00:00+00:00", "page", price, 49.99, market, ping=True, now=datetime(2026, 10, 4, 16, 0, tzinfo=timezone.utc))
     card.update(over)
     return card
 
@@ -2415,7 +2422,7 @@ def test_the_best_buy_sku_reaches_the_alert_and_is_remembered_in_state():
 
 
 def test_store_hours_flip_to_open_and_closed_live_in_a_real_browser():
-    """Walmart opens at 6:00 AM Eastern: a page that is already open must flip from Closed to Open with no reload (fake clock)."""
+    """Walmart opens at 6:00 AM Mountain: a page that is already open must flip from Closed to Open with no reload (fake clock)."""
     import os
     import threading
     from datetime import datetime, timezone
@@ -2436,7 +2443,7 @@ def test_store_hours_flip_to_open_and_closed_live_in_a_real_browser():
     server = HTTPServer(("127.0.0.1", 0), Quiet)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/"
-    walmart = "Walmart Supercenter Kearny"
+    walmart = "Walmart Supercenter Alamogordo"
     try:
         with pw_api.sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -2445,7 +2452,7 @@ def test_store_hours_flip_to_open_and_closed_live_in_a_real_browser():
                     return page.evaluate("(n) => { const a = [...document.querySelectorAll('article.stop')].find(x => x.querySelector('.name').textContent.includes(n)); return a ? a.querySelector('.status-text').textContent : null; }", name)
 
                 page = browser.new_page()
-                page.clock.install(time=datetime(2026, 10, 5, 9, 59, 50, tzinfo=timezone.utc))   # Monday 5:59:50 AM in New Jersey
+                page.clock.install(time=datetime(2026, 10, 5, 11, 59, 50, tzinfo=timezone.utc))   # Monday 5:59:50 AM in New Mexico
                 page.goto(base + "route.html")
                 page.wait_for_selector("article.stop", timeout=15000)
                 before = status_of(page, walmart)
@@ -2456,13 +2463,13 @@ def test_store_hours_flip_to_open_and_closed_live_in_a_real_browser():
                 page.clock.run_for(17 * 3600 * 1000)   # 11:00:10 PM: closing time has passed
                 late = status_of(page, walmart)
                 assert late and late.startswith("Closed"), f"after 11:00 PM it must flip back to closed, got {late!r}"
-                # TCGDUCKHUNTER is closed all Sunday
+                # Target Las Cruces is open until 11:59 PM on Sunday, so 10:30 PM must still read as open
                 sunday = browser.new_page()
-                sunday.clock.install(time=datetime(2026, 10, 4, 16, 0, 0, tzinfo=timezone.utc))
+                sunday.clock.install(time=datetime(2026, 10, 5, 4, 30, 0, tzinfo=timezone.utc))
                 sunday.goto(base + "route.html")
                 sunday.wait_for_selector("article.stop", timeout=15000)
-                duck = status_of(sunday, "TCGDUCKHUNTER")
-                assert duck is None or duck.startswith("Closed"), f"TCGDUCKHUNTER is closed on Sunday, got {duck!r}"
+                tgt = status_of(sunday, "Target Las Cruces")
+                assert tgt and tgt.startswith("Open now"), f"Target Las Cruces is open until 11:59 PM on Sunday, got {tgt!r}"
             finally:
                 browser.close()
     finally:
@@ -2485,9 +2492,9 @@ def test_store_hours_data_is_complete_and_sourced():
         assert s.get("hours_source") and s.get("hours_checked"), f"{s['id']} must say where its hours came from and when they were checked"
         assert re.search(r"\bMon", s["hours"]) and re.search(r"\b(AM|PM)\b", s["hours"]), f"{s['id']} has no readable weekly schedule: {s['hours']}"
     by = {s["id"]: s for s in stores}
-    assert "Sun closed" in by["tcgduckhunter"]["hours"] and "Sun closed" in by["bestbuy-paramus"]["hours"] and "Sun closed" in by["target-paramus"]["hours"]
-    assert by["target-clifton"]["hours"] == "Mon–Sun 8:00 AM–11:00 PM"
-    assert "Mon closed" in by["bodega-hoboken"]["hours"]
+    assert "Mon–Tue closed" in by["rocket-city-gaming"]["hours"] and "Fri 4:00 PM–12:00 AM" in by["rocket-city-gaming"]["hours"]
+    assert by["target-las-cruces"]["hours"] == "Mon–Sun 7:00 AM–11:59 PM"
+    assert "Sun 12:00 PM–6:00 PM" in by["zia-alamogordo"]["hours"]
 
 
 def test_page_assets_are_versioned_so_a_browser_never_mixes_releases():

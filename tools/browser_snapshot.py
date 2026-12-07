@@ -34,7 +34,7 @@ def main():
     report = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US", timezone_id="America/New_York")
+        context = browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US", timezone_id="America/Denver")
         for name, url in PAGES.items():
             row = {"name": name, "url": url}
             page = context.new_page()

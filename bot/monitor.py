@@ -30,11 +30,6 @@ import gamestop_discovery
 import sellers
 from notify import alert, send_card
 
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:  # pragma: no cover - Python 3.11 in Actions always has zoneinfo
-    ZoneInfo = None
-
 ROOT = Path(__file__).resolve().parents[1]  # repo root (this file lives in bot/)
 STATE_FILE = ROOT / "data" / "state.json"
 CONFIG_FILE = ROOT / "config" / "search_config.json"
@@ -438,16 +433,6 @@ def recently_stock_alerted(entry, now, hours):
         return now - datetime.fromisoformat(entry["last_stock_alert"].replace("Z", "+00:00")) < timedelta(hours=hours)
     except Exception:
         return False
-
-
-def format_et(value):
-    try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        if ZoneInfo:
-            return dt.astimezone(ZoneInfo("America/New_York")).strftime("%B %-d, %Y %-I:%M %p %Z")
-        return dt.astimezone(timezone(timedelta(hours=-4))).strftime("%B %-d, %Y %-I:%M %p EDT")
-    except Exception:
-        return value
 
 
 def record_alert(alerts, retailer, kind, title, url, verified, posted_at, detected_at, stock=None):

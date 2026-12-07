@@ -1,7 +1,7 @@
 """Re-check every store pin against OpenStreetMap, preferring the store's own record over an address guess.
 
 Why: an address geocoder returns the point of the *address*, which in a shopping centre can be a neighbouring unit
-(GameStop Kearny's address landed on a Taco Bell). OpenStreetMap usually has a record for the store itself, so:
+(a GameStop's address can land on the restaurant next door). OpenStreetMap usually has a record for the store itself, so:
   1. look for a store record (Overpass) with the exact chain name near the current pin  -> pin_source "osm-poi:<id>"
   2. otherwise geocode the street address (Nominatim)                                    -> pin_source "nominatim:<date>"
 
@@ -21,10 +21,10 @@ from pathlib import Path
 import requests
 
 STORES = Path(__file__).resolve().parents[1] / "docs" / "stores.json"
-HEADERS = {"User-Agent": "pokemon-alert-bot-pin-check/1.0 (personal project, github.com/poncema4/pokemon-alert-bot)"}
+HEADERS = {"User-Agent": "pokemon-alert-bot-pin-check/1.0 (personal project)"}
 WARN_FEET = 300
 CHAINS = {"target": "Target", "walmart": "Walmart", "bestbuy": "Best Buy", "gamestop": "GameStop", "pokemoncenter": "Pok.mon Center"}
-EXACT_NAME = re.compile(r"^(Target|Walmart( Supercenter)?|Best Buy|GameStop|Nintendo NEW YORK)$", re.I)
+EXACT_NAME = re.compile(r"^(Target|Walmart( Supercenter)?|Best Buy|GameStop)$", re.I)
 
 
 def feet_between(lat1, lng1, lat2, lng2):

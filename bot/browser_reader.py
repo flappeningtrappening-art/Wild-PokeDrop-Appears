@@ -54,7 +54,7 @@ class BrowserReader:
         self.wait_until = wait_until
         self._pw = sync_playwright().start()
         self._browser = self._pw.chromium.launch(headless=True)
-        self._context = self._browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US", timezone_id="America/New_York")
+        self._context = self._browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US", timezone_id="America/Denver")
         # Reading a button needs no pictures, fonts or video: skipping them makes heavy store pages load in a fraction of the time.
         self._context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
 

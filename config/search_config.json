@@ -1,7 +1,7 @@
 {
-  "home": "North Arlington, NJ",
-  "map_url": "https://poncema4.github.io/pokemon-alert-bot/",
-  "nearby_radius_miles": 12,
+  "home": "Tularosa, NM",
+  "map_url": "https://flappeningtrappening-art.github.io/Wild-PokeDrop-Appears/",
+  "nearby_radius_miles": 90,
   "alert_ttl_minutes": 15,
   "alert_cooldown_hours": 1,
   "discord_alert_unknown": false,
@@ -95,31 +95,22 @@
   },
   "niche_sources": [
     {
-      "id": "tcgduckhunter",
-      "name": "TCGDUCKHUNTER",
-      "domain": "tcgduckhunter.com",
-      "website": "https://www.tcgduckhunter.com/",
+      "id": "zia-comics",
+      "name": "Zia Comics",
+      "domain": "ziacomics.com",
+      "website": "https://www.ziacomics.com/",
       "seed_urls": [],
       "searchable": false,
-      "notes": "Map-only local Pokémon/TCG shop. Never sends Discord alerts."
+      "notes": "Map-only local comics/Pokémon shop with locations in Las Cruces and Alamogordo. Never sends Discord alerts."
     },
     {
-      "id": "bodega-cards",
-      "name": "Bodega Cards",
-      "domain": "bodegacards.com",
-      "website": "https://www.bodegacards.com/",
+      "id": "duke-city-games",
+      "name": "Duke City Games Las Cruces",
+      "domain": "dukecity.games",
+      "website": "https://dukecity.games/",
       "seed_urls": [],
       "searchable": false,
-      "notes": "Map-only niche shop. Never sends Discord alerts."
-    },
-    {
-      "id": "east-coast-connection",
-      "name": "East Coast Connection",
-      "domain": "eastcoastconnection.net",
-      "website": "https://www.eastcoastconnection.net/",
-      "seed_urls": [],
-      "searchable": false,
-      "notes": "Map-only niche shop. Never sends Discord alerts."
+      "notes": "Map-only local TCG shop near NMSU. Never sends Discord alerts."
     }
   ],
   "msrp_rules": [

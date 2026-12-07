@@ -104,8 +104,8 @@
     return listed ? { days, listed } : null;
   }
 
-  function easternParts(date) {
-    const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(date || new Date());
+  function mountainParts(date) {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Denver", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(date || new Date());
     const get = (t) => p.find((x) => x.type === t).value;
     return { day: DAYS.indexOf(get("weekday")), minutes: (Number(get("hour")) % 24) * 60 + Number(get("minute")) };
   }
@@ -127,11 +127,11 @@
     return "";
   }
 
-  /* {state: "open" | "closed" | "unknown", label, today}. Unknown hours are never shown as open. Uses Eastern time whatever the visitor's clock says. */
+  /* {state: "open" | "closed" | "unknown", label, today}. Unknown hours are never shown as open. Uses Mountain time whatever the visitor's clock says. */
   function storeStatus(store, date) {
     const sched = parseSchedule(store && store.hours);
     if (!sched) return { state: "unknown", label: "Hours unknown", today: "Check the store's own site" };
-    const now = easternParts(date);
+    const now = mountainParts(date);
     const today = sched.days[now.day], yesterday = sched.days[(now.day + 6) % 7];
     if (yesterday && yesterday !== "closed" && yesterday.close > 1440 && now.minutes < yesterday.close - 1440) {
       return { state: "open", label: "Open now · until " + clock(yesterday.close), today: describe(today) };   // still open from last night

@@ -7,6 +7,7 @@ Exit code 1 and a printed reason on any failure.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import sys
 import time
@@ -14,7 +15,18 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = (sys.argv[1] if len(sys.argv) > 1 else "https://poncema4.github.io/pokemon-alert-bot/").rstrip("/") + "/"
+
+
+def configured_base() -> str:
+    """The site this repo is published at: `map_url` in config/search_config.json, so no one author's URL is baked in."""
+    try:
+        return str(json.loads((ROOT / "config" / "search_config.json").read_text(encoding="utf-8")).get("map_url", "")).strip()
+    except (OSError, ValueError):
+        return ""
+
+
+# Pass the URL to check as an argument (the tests point it at a local server); otherwise use the deployed site the alerts link to.
+BASE = (sys.argv[1] if len(sys.argv) > 1 else configured_base()).rstrip("/") + "/"
 
 
 def served(path: str) -> bytes:
@@ -61,6 +73,9 @@ def check_pages() -> list[str]:
 
 
 def main() -> int:
+    if BASE == "/":
+        print("FAIL: set `map_url` in config/search_config.json to the site's URL, or pass one: python tools/verify_deployed.py https://you.github.io/your-repo/")
+        return 1
     problems = []
     try:
         problems += check_release()
