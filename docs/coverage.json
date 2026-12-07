@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-25T01:37:01.557027+00:00",
+  "updated_at": "2026-12-07T10:02:05.688572+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -13,14 +13,11 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "in_stock",
-          "price": 108.77,
-          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
-          "since": "2026-11-25T01:36:50.195395+00:00"
+          "state": "not_tracked"
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": null,
+          "price": 149.93,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
           "since": "2026-11-25T01:19:43.468915+00:00"
         },
@@ -107,10 +104,7 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "in_stock",
-          "price": 79.99,
-          "url": "https://www.walmart.com/ip/20161351456",
-          "since": "2026-11-25T01:19:43.468915+00:00"
+          "state": "not_tracked"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -283,10 +277,9 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "in_stock",
-          "price": 100.42,
-          "url": "https://www.walmart.com/ip/15718673510",
-          "since": "2026-11-25T01:19:43.468915+00:00"
+          "state": "unreadable",
+          "url": "https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207",
+          "reason": "blocked"
         },
         "bestbuy": {
           "state": "not_tracked"
@@ -448,9 +441,7 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "unreadable",
-          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Ultra-Premium-Collection-Day/20703923926",
-          "reason": "blocked"
+          "state": "not_tracked"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -481,9 +472,7 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "unreadable",
-          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Ultra-Premium-Collection-Day/20703923926",
-          "reason": "blocked"
+          "state": "not_tracked"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -495,35 +484,6 @@
           "price": 399.99,
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-styles-may-vary/450768.html",
           "since": "2026-11-23T23:56:51.200935+00:00"
-        },
-        "pokemoncenter": {
-          "state": "unreadable",
-          "reason": "Pok\u00e9mon Center blocks automated visitors"
-        }
-      }
-    },
-    {
-      "id": "auto:walmart-product",
-      "label": "Walmart Product",
-      "auto": true,
-      "msrp": null,
-      "market": null,
-      "market_updated_at": null,
-      "market_url": null,
-      "retailers": {
-        "target": {
-          "state": "not_tracked"
-        },
-        "walmart": {
-          "state": "unreadable",
-          "url": "https://www.walmart.com/ip/Pokemon-151-Ultra-Premium-Collection-Box/3606845180",
-          "reason": "blocked"
-        },
-        "bestbuy": {
-          "state": "not_tracked"
-        },
-        "gamestop": {
-          "state": "not_tracked"
         },
         "pokemoncenter": {
           "state": "unreadable",
