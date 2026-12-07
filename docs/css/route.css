@@ -1,6 +1,6 @@
 /* Route page. Colours and type come from site.css. */
 .content { max-width: 880px; margin: 0 auto; padding: 18px 16px 40px; }
-.intro h1 { font-size: 2rem; }
+.intro h1 { font-size: 2.1rem; }
 .intro p { color: var(--muted); margin: 6px 0 12px; }
 .actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .small { font-size: .8rem; color: var(--muted); margin-top: 6px; }
@@ -8,6 +8,8 @@
 .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
 .stat b { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1.1; }
 .stat span { color: var(--muted); font-size: .78rem; }
+.closed-stat { background: #2a1512; border-color: #47201b; }
+.closed-stat span { color: #e7b8b2; }
 .closed-stat b { color: #ff6b61; }
 .section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 .section h2 { font-size: 1.3rem; }
@@ -16,8 +18,8 @@
 .btn.secondary { background: var(--panel-2); }
 .stop { display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
 .stop:first-of-type { border-top: 0; }
-.num { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--panel-2); font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--live); }
-.stop.final .num { background: var(--live); color: var(--ink); }
+.num { width: 36px; height: 36px; border-radius: var(--radius-sm); display: grid; place-items: center; background: var(--panel-2); font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--live); }
+.stop.final .num { background: var(--live); color: #fff; }
 .name { font-family: var(--display); font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .status-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .status-dot.open { background: var(--ok); }
@@ -34,7 +36,7 @@
 .hours-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin-top: 4px; }
 .hours-list b { color: var(--text); }
 .loading, .error { padding: 20px; text-align: center; color: var(--muted); }
-.error { border-left: 4px solid var(--alert); background: rgba(228, 53, 43, .08); text-align: left; }
+.error { border-left: 4px solid var(--alert); background: rgba(179, 38, 30, .07); text-align: left; }
 
 @media (max-width: 800px) {
   .content { padding: 12px 12px 24px; }

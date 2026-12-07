@@ -94,6 +94,7 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_PING: ${{ secrets.DISCORD_PING }}
+          BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
           MONITOR_RUNTIME_SECONDS: "3300"
           POKEPING_BROWSER: "1"
           BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}

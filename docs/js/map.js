@@ -1,7 +1,7 @@
 /* PokePing map: stores, live online hits and the retailer status lamps. */
 (function () {
   const C = window.PokeCommon;
-  const COLORS = { target: "#e4352b", walmart: "#2d8cf0", bestbuy: "#4f6bed", gamestop: "#c9ced6", pokemoncenter: "#ffd23f", lgs: "#d99a2b" };
+  const COLORS = { target: "#c0392b", walmart: "#1f6fb2", bestbuy: "#3b4fc4", gamestop: "#5f6b73", pokemoncenter: "#c98a00", lgs: "#8a5a2b" };
   const $ = (id) => document.getElementById(id);
 
   let home = [33.073973, -106.018602]; // replaced by stores.json -> home as soon as it loads

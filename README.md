@@ -83,7 +83,7 @@ Each cycle checks the seed and recently readable listings, refreshes the live-hi
 | `reader-probe.yml` | manual: shows what the browser reader sees on Best Buy from a runner |
 | `test-alert.yml` | manual: posts clearly labelled TEST alerts and prints Discord's answer |
 
-Secrets: `DISCORD_WEBHOOK_URL` (required for alerts), `DISCORD_PING=true` (optional, adds `@everyone`).
+Secrets: `DISCORD_WEBHOOK_URL` (required for alerts), `DISCORD_PING=true` (optional, adds `@everyone`), `BESTBUY_API_KEY` (optional; the monitor job passes it to the watcher, which then reads Best Buy from its official API). With none of them set, every manual workflow that needs one fails loudly on purpose rather than pretending to have run.
 
 ## Best Buy's official API (recommended)
 
@@ -123,3 +123,11 @@ Tests run against captured real responses (retailer pages, TCGplayer searches), 
 ## Measuring accuracy
 
 `bot/accuracy.py` computes precision, recall, F1 and detection latency from `data/ground_truth.json`. Record what you actually saw when you clicked an alert (retailer, URL, alert type, whether it was purchasable, when). Never label an event from the bot's own prediction; the point is independent ground truth.
+
+## Credits
+
+This install is built on **[pokemon-alert-bot](https://github.com/poncema4/pokemon-alert-bot)** by **Marco Ponce** ([@poncema4](https://github.com/poncema4)). The architecture, the watcher loop, the browser reader, the Discord embeds and the accuracy harness are his work. What changed here is the focus (Tularosa, Alamogordo and Las Cruces instead of North Jersey), the store list and its hand-checked hours, the clocks, and the visual design.
+
+The upstream project ships **without a license file**, which by default means its author keeps all rights and grants nothing beyond what GitHub's terms allow — reading it and forking it on GitHub. This repository is a modified copy kept with that attribution for one person's use. It is not offered, sold or licensed for reuse, and its code is not mine to distribute. Anyone who wants to build on the original should ask its author first.
+
+Not affiliated with, endorsed by or sponsored by The Pokémon Company, Nintendo, or any of the retailers it watches. Store names, product names and prices belong to those companies.

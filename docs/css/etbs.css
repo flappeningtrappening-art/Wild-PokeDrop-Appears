@@ -9,17 +9,17 @@
 .etb .head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
 .etb h2 { font-size: 1.25rem; }
 .price { text-align: right; }
-.market { font-family: var(--display); font-size: 1.2rem; color: var(--text); text-decoration: none; }
+.market { font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--ink); text-decoration: none; }
 .market:hover { text-decoration: underline; }
 .price small { display: block; color: var(--muted); font-size: .72rem; }
 .cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .c { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .who { color: var(--muted); font-size: .72rem; }
-.pill { display: block; padding: 6px 4px; border-radius: 8px; text-align: center; font-size: .78rem; font-weight: 600; border: 1px solid var(--line); text-decoration: none; min-height: 34px; line-height: 1.2; }
-.pill.in { background: var(--live); color: var(--ink); border-color: var(--live); }
+.pill { display: block; padding: 6px 4px; border-radius: var(--radius-sm); text-align: center; font-size: .78rem; font-weight: 600; border: 1px solid var(--line); text-decoration: none; min-height: 34px; line-height: 1.2; }
+.pill.in { background: var(--live); color: #fff; border-color: var(--live); }
 .pill.out { color: var(--text); background: var(--panel-2); }
 .pill.cant { color: var(--blind); border-color: var(--blind); }
-.pill.gone { color: var(--muted); background: var(--ink); border-style: dotted; font-weight: 400; }
+.pill.gone { color: var(--muted); background: var(--paper-2); border-style: dotted; font-weight: 400; }
 .pill.none { color: var(--muted); border-style: dashed; font-weight: 400; }
 .empty { padding: 30px; text-align: center; color: var(--muted); grid-column: 1 / -1; }
 
