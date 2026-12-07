@@ -10,16 +10,16 @@
 .section h2 { font-size: 1.3rem; }
 .muted { color: var(--muted); font-size: .85rem; margin: 4px 0 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.controls input, .controls select { min-height: 40px; background: var(--panel); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0 11px; font: inherit; font-size: .9rem; }
+.controls input, .controls select { min-height: 40px; background: var(--paper); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0 11px; font: inherit; font-size: .9rem; }
 .controls input { flex: 1; min-width: 190px; }
 .chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .85rem; cursor: pointer; min-height: 40px; }
-.chip.active { color: var(--panel); background: var(--ink); border-color: var(--ink); font-weight: 700; }
+.chip.active { color: var(--on-accent); background: var(--live); border-color: var(--live); font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.product { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.product { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px; }
 .product.best { border-color: var(--live); box-shadow: 0 0 0 1px var(--live), var(--shadow); }
 .top { display: flex; gap: 10px; align-items: flex-start; }
 .rank { min-width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--panel-2); display: grid; place-items: center; font-family: var(--display); font-weight: 700; color: var(--live); }
-.product h3 { font-size: 1.1rem; line-height: 1.2; }
+.product h3 { font-size: 1.12rem; line-height: 1.2; color: var(--ink); }
 .variant { color: var(--muted); font-size: .8rem; margin-top: 2px; }
 .score { margin-left: auto; font-family: var(--display); font-size: 1.1rem; color: var(--live); white-space: nowrap; }
 .badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0; }

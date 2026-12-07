@@ -1,7 +1,7 @@
 .map-page { display: flex; flex-direction: column; height: 100%; }
 .layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); }
 .rail { position: relative; /* contains the .sr-only label, otherwise the whole page scrolls */ overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 14px 14px 28px; }
-#map { min-width: 0; background: #e9e1d0; }
+#map { min-width: 0; background: #100a1a; }
 .rail section + section { margin-top: 22px; }
 .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .rail-head h2 { font-size: 1.2rem; }
@@ -9,7 +9,7 @@
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: .82rem; cursor: pointer; }
-.chip[aria-pressed="true"] { color: var(--panel); background: var(--ink); border-color: var(--ink); font-weight: 700; }
+.chip[aria-pressed="true"] { color: var(--on-accent); background: var(--live); border-color: var(--live); font-weight: 700; }
 
 .hit { border: 1px solid transparent; border-bottom-color: var(--line); border-left: 4px solid var(--live); padding: 10px 8px 10px 10px; background: var(--live-soft); }
 .hit .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
@@ -18,7 +18,7 @@
 .hit .dist { font-family: var(--display); font-size: 1.05rem; color: var(--live); white-space: nowrap; }
 .hit .addr { color: var(--muted); font-size: .82rem; }
 .hit .near { color: var(--text); }
-.dot-live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); margin-right: 6px; box-shadow: 0 0 0 3px rgba(14, 107, 96, .22); }
+.dot-live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); margin-right: 6px; box-shadow: 0 0 0 3px rgba(177, 140, 255, .25); }
 .coverage { margin-top: 8px; color: var(--muted); font-size: .82rem; }
 .coverage summary { cursor: pointer; padding: 6px 0; }
 .coverage ul { margin: 4px 0 0; padding-left: 16px; }
@@ -30,20 +30,20 @@
 
 .store { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-bottom-color: var(--line); padding: 10px 8px; cursor: pointer; border-radius: 0; }
 .store:hover { background: var(--panel-2); }
-.store[aria-current="true"] { background: var(--panel-2); border-color: var(--live); border-radius: var(--radius); }
+.store[aria-current="true"] { background: var(--panel-2); border-color: var(--live); border-radius: var(--radius-sm); }
 .store .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 .store .name { font-family: var(--display); font-size: 1.05rem; font-weight: 600; }
 .store .dist { font-family: var(--display); font-size: 1.05rem; color: var(--live); white-space: nowrap; }
 .store .addr, .store .hours { color: var(--muted); font-size: .82rem; }
 .tag { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 999px; margin-right: 6px; border: 1px solid var(--line); }
 .tag.open { color: var(--ok); border-color: var(--ok); }
-.tag.closed { color: #fff; background: var(--alert); border-color: var(--alert); font-weight: 700; }
+.tag.closed { color: var(--on-accent); background: var(--alert); border-color: var(--alert); font-weight: 700; }
 .tag.open { font-weight: 700; }
 .state-closed { color: var(--alert); font-weight: 700; }
 .state-open { color: var(--ok); font-weight: 700; }
 
 .pin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(30, 26, 21, .4); }
-.pin.selected { width: 24px; height: 24px; margin: -4px 0 0 -4px; box-shadow: 0 0 0 5px rgba(14, 107, 96, .32), 0 1px 6px rgba(30, 26, 21, .45); }
+.pin.selected { width: 24px; height: 24px; margin: -4px 0 0 -4px; box-shadow: 0 0 0 5px rgba(177, 140, 255, .38), 0 1px 6px rgba(0, 0, 0, .5); }
 .pin.home { background: var(--live); border-color: #fff; }
 .leaflet-popup-content-wrapper { background: var(--panel); color: var(--text); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
 .leaflet-popup-tip { background: var(--panel); }
