@@ -26,6 +26,7 @@ from urllib.parse import quote_plus, unquote, urljoin, urlparse, urlsplit, urlun
 import requests
 import advisor
 import bestbuy_api
+import walmart_api
 import gamestop_discovery
 import sellers
 from notify import alert, send_card
@@ -521,19 +522,32 @@ def main(discover=True, cycle=0):
         counts = {"checked": 0, "readable": 0, "blocked": 0, "errors": 0}
         browser_run = {"failures": 0}
         streak = 0
-        # Best Buy's official API, when a key is set: one request answers for every SKU we know (no browser, no bot wall). A product it does
-        # not cover, or any failure, falls back to the browser reader below.
-        api_readings = {}
+        # The stores' official APIs, when they are set up: one request answers for every product id we know (no browser, no bot wall). A
+        # product an API does not cover, or any failure, falls back to the browser reader below.
+        api_readings, api_fetch = {}, None
         if retailer == "bestbuy" and os.environ.get("BESTBUY_API_KEY"):
             wanted = {advisor.sku_for(config, u, state.get(f"bestbuy::{u}", {}).get("sku")) for u in set(seeds) | {k.split("::", 1)[1] for k in state if k.startswith("bestbuy::")}}
-            api_readings = bestbuy_api.fetch({w for w in wanted if w}, os.environ["BESTBUY_API_KEY"], http, timeout)
-            print(f"  Best Buy API: {len(api_readings)} product(s) answered")
+            api_fetch = lambda ids: bestbuy_api.fetch(ids, os.environ["BESTBUY_API_KEY"], http, timeout)
+        elif retailer == "walmart" and walmart_api.credentials():
+            wanted = {walmart_api.item_id(u) for u in set(seeds) | {k.split("::", 1)[1] for k in state if k.startswith("walmart::")}}
+            api_fetch = lambda ids: walmart_api.fetch(ids, http, timeout)
+        if api_fetch:
+            api_readings = api_fetch({w for w in wanted if w})
+            print(f"  {retailer.title()} API: {len(api_readings)} product(s) answered")
+
+        def product_id(url, previous):
+            """The id the official API knows this listing by (Best Buy SKU, Walmart item id), or None."""
+            if retailer == "bestbuy":
+                return advisor.sku_for(config, url, previous.get("sku"))
+            if retailer == "walmart":
+                return walmart_api.item_id(url)
+            return None
 
         def check_url(url):
             nonlocal streak
             key = f"{retailer}::{url}"
             previous = state.get(key, {})
-            api_sku = advisor.sku_for(config, url, previous.get("sku")) if retailer == "bestbuy" else None
+            api_sku = product_id(url, previous)
             via_api = bool(api_sku and api_sku in api_readings)
             via_browser = (BROWSER is not None and retailer in browser_retailers) and not via_api
             # Something in stock is "hot" whatever it is: it must be re-read often so it stays on Live online (hidden after 5 minutes without a
@@ -551,13 +565,16 @@ def main(discover=True, cycle=0):
                 def read():   # the first read uses the batch already fetched this cycle; the confirming read asks the API again
                     if fresh.pop("first", False):
                         return dict(api_readings[api_sku])
-                    again = bestbuy_api.fetch({api_sku}, os.environ.get("BESTBUY_API_KEY", ""), http, timeout)
+                    again = api_fetch({api_sku})
                     return dict(again.get(api_sku) or {"stock": None, "title": "", "posted_at": None, "http_status": None, "reason": "error", "signal": None, "price": None, "sku": api_sku, "seller": None})
             else:
                 def read():
                     row = BROWSER.check(url) if via_browser else check_product_page(http, retailer, url, timeout)
-                    # A browser that is walled off, or that gets an empty stub, is not the end: the plain page sometimes answers where the
-                    # browser cannot (and the other way round). Only a definite reading is taken from the second try.
+                    # A browser that cannot read a page is not the end: the plain page sometimes answers where the browser gets an empty stub
+                    # or a JavaScript-only skeleton (Target's disabled Add to cart), and the other way round. Walmart is the strong case for
+                    # keeping this: its wall is per listing and not just per runner - measured 2026-12-08 the browser got /blocked every time
+                    # while a plain request returned the real 1 MB page (an in-stock reading) for the same listing three times running. Only a
+                    # definite reading from the second try is used, so a wall on both sides still counts as blocked, never as out of stock.
                     if via_browser and row["stock"] is None:
                         plain = check_product_page(http, retailer, url, timeout)
                         if plain["stock"] is not None:

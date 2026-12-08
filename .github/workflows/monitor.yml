@@ -22,19 +22,21 @@ on:
       - ".github/workflows/**"
   schedule:
     # The third restart layer, after the watcher's own hand-over and the watchdog. It is deliberately NOT on :00/:30: GitHub drops or delays
-    # scheduled runs at the top of the hour under load (and a schedule only exists at all while this file parses - a duplicate key here is
-    # what stopped the watcher on Dec 8).
+    # scheduled runs at the top of the hour under load. A cron only exists at all while this file parses: a duplicate YAML key (a second
+    # BESTBUY_API_KEY, Dec 8 2026) made the file invalid, so GitHub rejected every run and never registered the cron - no scheduled run had ever
+    # been created for this repo. `python tests/test_accuracy.py` now refuses a workflow with a duplicate key.
     - cron: "9,39 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   actions: write
+  issues: write  # the scheduled restart job keeps the watcher-down alarm (one issue while the heartbeat is stale)
 
 concurrency:
   # The watcher has its own group. It used to share one with the test runs on push, and GitHub keeps only ONE pending run per group:
   # every merge to main queued a test run that replaced the watcher's pending handover, so the watcher chain broke and the data went stale.
-  group: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'pokeping-watcher' || format('pokeping-tests-{0}', github.ref) }}
+  group: ${{ github.event_name == 'workflow_dispatch' && 'pokeping-watcher' || format('pokeping-tests-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -57,6 +59,9 @@ jobs:
         run: |
           pip install playwright
           playwright install --with-deps chromium
+      - name: Check every workflow file is valid YAML with no duplicate key
+        # A duplicate key makes GitHub reject the whole workflow and never register its cron (Dec 8 2026): it fails here instead.
+        run: python tools/check_workflows.py
       - name: Run deterministic tests
         env:
           POKEPING_REQUIRE_BROWSER: "1"
@@ -76,8 +81,28 @@ jobs:
       - name: Compile production Python
         run: python -m py_compile bot/*.py tools/*.py tests/test_accuracy.py
 
+  ensure:
+    # The third restart layer, and the only job a cron hit runs. It is short and it has its own concurrency group so a fire can never be delayed
+    # behind the 55-minute watcher, and never be replaced as the group's single pending run by that watcher's own hand-over. It starts a watcher
+    # only when none is running or queued, so a cron hit while the chain is healthy costs one minute and changes nothing.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: pokeping-restart
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+      - name: Start a watcher if none is running or queued, and keep the watcher-down alarm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_PING: ${{ secrets.DISCORD_PING }}
+        run: python tools/ensure_watcher.py
+
   check-stock:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 62
     steps:
@@ -98,6 +123,10 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_PING: ${{ secrets.DISCORD_PING }}
           BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
+          WALMART_CONSUMER_ID: ${{ secrets.WALMART_CONSUMER_ID }}
+          WALMART_KEY_VERSION: ${{ secrets.WALMART_KEY_VERSION }}
+          WALMART_PRIVATE_KEY: ${{ secrets.WALMART_PRIVATE_KEY }}
+          WALMART_PUBLISHER_ID: ${{ secrets.WALMART_PUBLISHER_ID }}
           MONITOR_RUNTIME_SECONDS: "3300"
           POKEPING_BROWSER: "1"
         run: |

@@ -64,17 +64,19 @@ Home is hard-set in `docs/stores.json`. Store pins come from each store's own Op
 
 ## How it runs
 
-`.github/workflows/monitor.yml` runs the tests on every push and pull request, and, separately and without waiting for them, one long-lived watcher job (`bot/monitor_loop.py`, about 55 minutes) on schedule or dispatch that starts its own successor. The tests gate code changes only: a scheduled run that waited for them left nobody watching for about three minutes an hour, and a data-dependent test failure there once silenced every alert for two weeks. GitHub's cron is best effort (measured median gap between scheduled runs was 239 minutes), so the job polls inside itself every 30 seconds and the 30-minute cron is only a safety net.
+`.github/workflows/monitor.yml` runs the tests on every push and pull request, and, separately and without waiting for them, one long-lived watcher job (`bot/monitor_loop.py`, about 55 minutes) on manual dispatch that starts its own successor. The tests gate code changes only: a scheduled run that waited for them left nobody watching for about three minutes an hour, and a data-dependent test failure there once silenced every alert for two weeks. GitHub's cron is best effort (measured median gap between scheduled runs was 239 minutes), so the job polls inside itself every 30 seconds and the cron is only a safety net.
 
-If a watcher job is killed outright (a lost runner, the job timeout) its hand-over step never runs, so `watchdog.yml` runs whenever any monitor run ends and `tools/ensure_watcher.py` starts a watcher if none is running or queued. Hand-over, watchdog and the 30-minute cron are three independent ways the watcher comes back.
+A cron hit no longer starts the 55-minute watcher: it runs one short job (`ensure`) that calls `tools/ensure_watcher.py`, which starts a watcher only when none is running or queued. That job has its own concurrency group (`pokeping-restart`), because the watcher's group holds one *pending* run and the watcher's own hand-over would replace a queued cron run with itself. **Why no scheduled run had ever fired before 2026-12-08:** a duplicate `BESTBUY_API_KEY` key in this file made it unparseable, so GitHub rejected every run and never registered the cron at all. `tests/test_accuracy.py` now fails on a duplicate key in any workflow.
 
-The watcher runs in its own concurrency group (`pokeping-watcher`), separate from the test runs on push and PR. GitHub keeps only one *pending* run per group, so when they shared one, every merge to `main` replaced the watcher's queued handover and the chain broke until the next cron run (the data went stale after each merge).
+If a watcher job is killed outright (a lost runner, the job timeout) its hand-over step never runs, so `watchdog.yml` runs whenever any monitor run ends and `tools/ensure_watcher.py` starts a watcher if none is running or queued. Hand-over, watchdog and the cron's `ensure` job are three independent ways the watcher comes back.
+
+The watcher runs in its own concurrency group (`pokeping-watcher`), separate from the test runs on push and PR, and the cron's `ensure` job has a group of its own (`pokeping-restart`). GitHub keeps only one *pending* run per group, so when the watcher shared a group with the test runs, every merge to `main` replaced the watcher's queued handover and the chain broke until the next cron hit (the data went stale after each merge).
 
 Each cycle checks the seed and recently readable listings, refreshes the live-hit list and announces new listings. Every 10th cycle also searches by keyword for new listings and refreshes market prices, and about every 20 cycles the 30th guide prices refresh from TCGplayer. State is committed every 5 minutes as a heartbeat (even when nothing changed, so the site's "checked N min ago" stays current) and at once when the live-hit list changes. On an always-on machine, `python bot/monitor_loop.py` does the same.
 
 | Workflow | Purpose |
 | --- | --- |
-| `monitor.yml` | tests on every PR and push (they gate code, not the watcher); the watcher on schedule or manual dispatch |
+| `monitor.yml` | tests on every PR and push (they gate code, not the watcher); the watcher on manual dispatch; on the cron only the restart check |
 | `30th-prices.yml` | hourly fallback refresh of the 30th guide prices |
 | `snapshot.yml` | manual: saves the retailer pages exactly as the runner receives them |
 | `watchdog.yml` | whenever a monitor run ends: starts a watcher if none is running or queued |
@@ -83,7 +85,7 @@ Each cycle checks the seed and recently readable listings, refreshes the live-hi
 | `reader-probe.yml` | manual: shows what the browser reader sees on Best Buy from a runner |
 | `test-alert.yml` | manual: posts clearly labelled TEST alerts and prints Discord's answer |
 
-Secrets: `DISCORD_WEBHOOK_URL` (required for alerts), `DISCORD_PING=true` (optional, adds `@everyone`), `BESTBUY_API_KEY` (optional; the monitor job passes it to the watcher, which then reads Best Buy from its official API). With none of them set, every manual workflow that needs one fails loudly on purpose rather than pretending to have run.
+Secrets: `DISCORD_WEBHOOK_URL` (required for alerts), `DISCORD_PING=true` (optional, adds `@everyone`), `BESTBUY_API_KEY` (optional; the monitor job passes it to the watcher, which then reads Best Buy from its official API), and `WALMART_CONSUMER_ID` + `WALMART_PRIVATE_KEY` (+ `WALMART_KEY_VERSION`, usually `1`, and the optional `WALMART_PUBLISHER_ID`) for Walmart's official API. With none of them set, every manual workflow that needs one fails loudly on purpose rather than pretending to have run.
 
 ## Best Buy's official API (recommended)
 
@@ -94,6 +96,20 @@ Best Buy publishes a free product API that answers "can this be ordered online r
 3. Run the **Best Buy API check** workflow once: it prints what the API says for each known SKU and lists the Pokemon products Best Buy has, so more SKUs can go into `bestbuy_skus` in `config/search_config.json`. The key is never printed.
 
 **Heads-up (learned 2026-10-05):** Best Buy's developer portal refuses personal addresses ("Free email and .edu addresses are not allowed at this time"), so a Gmail account cannot get a key; it needs an address on a company or personal domain. Until one exists, Best Buy alerts come from the browser reader and the email route below. A product counts as in stock only when the API says it can be ordered online **and** its ordering status is exactly "Available"; sold-out and coming-soon statuses are out of stock, and anything unrecognised is unknown (never an alert). Without a key nothing changes: Best Buy is read in a browser as before.
+
+## Walmart's official API (the only way past its wall)
+
+Walmart answers `/blocked` (a "Robot or human?" page) to this project's runner for most listings, and no amount of reader work changes that: it is Walmart refusing the request, and the repo's rule is that a wall is respected rather than solved. Walmart's own Affiliate Marketing API answers "is this item buyable right now?" for an item id, with price, and it is not behind the wall.
+
+It does **not** hand out a plain key: you need a Walmart I/O account (`walmart.io`), an application, and an RSA key pair. The request signs `consumerId`, a millisecond timestamp and the key version, each on its own line, with RSA-SHA256 and `WM_*` headers, so the private key has to live in a secret.
+
+1. Create the account and an application at walmart.io, follow `walmart.io/key-tutorial` to make the key pair, and upload the **public** key in the application's production environment. Walmart then shows a **consumer id**; note it and the **key version** (usually `1`).
+2. Add the secrets: `WALMART_CONSUMER_ID`, `WALMART_PRIVATE_KEY` (the whole private key, `BEGIN … END` lines included) and, when it is not `1`, `WALMART_KEY_VERSION`. `WALMART_PUBLISHER_ID` is optional: it is your Impact Radius id and only tags the returned links with your affiliate id.
+3. Nothing else to switch on: when both `WALMART_CONSUMER_ID` and `WALMART_PRIVATE_KEY` are present the watcher asks the API for every known item id each cycle (20 ids per request) and reads item 15718673510 and friends from it instead of loading Walmart pages and their wall. `bot/walmart_api.py` is never given a page fallback: an id the API does not know is read the old way.
+
+An item counts as in stock only when the API says it can be bought online **and** its stock is exactly `Available`; anything unrecognised is unknown, and unknown never alerts. The private key and the signature are never printed or put in a URL.
+
+**Not the same thing:** the other Walmart I/O services are for *sellers* (Marketplace Seller, Drop Ship, Warehouse Supplier, and the Content Provider API - all about feeding a partner's own catalogue and orders into Walmart.com, and all needing a business/seller relationship), or subscription-based (Inbound Shipments, Order Fulfillment). They cannot read retail stock for an individual, so the Affiliate Marketing API above is the one to apply for.
 
 ## Repository layout
 

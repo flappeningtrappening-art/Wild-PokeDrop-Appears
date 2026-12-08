@@ -865,6 +865,151 @@ def test_the_best_buy_key_reaches_the_watcher_and_search_builds_a_safe_query():
     assert bestbuy_api.search(["pokemon"], "", Http()) == [] and bestbuy_api.search([], "KEY123", Http()) == []
 
 
+import walmart_api  # noqa: E402
+
+WALMART_30TH = "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221"
+
+
+def _walmart_item(item_id, online, stock, name="Pokemon TCG: 30th Celebration Elite Trainer Box", price=49.94):
+    return {"itemId": item_id, "name": name, "salePrice": price, "availableOnline": online, "stock": stock,
+            "productUrl": f"https://www.walmart.com/ip/{item_id}", "addToCartUrl": f"https://affil.walmart.com/cart/addToCart?items={item_id}"}
+
+
+def _rsa_pair():
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    return key.public_key(), key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+
+
+def test_the_walmart_api_signature_is_the_one_walmart_documents():
+    """Walmart signs `consumerId\\ntimestamp_ms\\nkeyVersion\\n` with RSA-SHA256 and sends four WM_* headers; a signature lives 180 seconds."""
+    import base64
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    public, private = _rsa_pair()
+    headers = walmart_api.signature_headers("1de0df", private, "1", now_ms=1700000000123)
+    assert headers["WM_CONSUMER.ID"] == "1de0df" and headers["WM_CONSUMER.INTIMESTAMP"] == "1700000000123" and headers["WM_SEC.KEY_VERSION"] == "1"
+    public.verify(base64.b64decode(headers["WM_SEC.AUTH_SIGNATURE"]), b"1de0df\n1700000000123\n1\n", padding.PKCS1v15(), hashes.SHA256())
+    assert walmart_api.signature_headers("1de0df", "not a key") is None, "a key that cannot be read is reported, never raised"
+    assert walmart_api.item_id("https://www.walmart.com/ip/15718673510") == "15718673510"
+    assert walmart_api.item_id(WALMART_30TH) == "20640569221"
+    assert walmart_api.item_id("https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207") == "19965460207"
+    assert walmart_api.item_id("https://www.walmart.com/ip/a-slug-with-no-id") is None and walmart_api.item_id("") is None
+
+
+def test_the_walmart_api_status_rules_are_strict():
+    """Same rule as Best Buy's API: in stock needs an orderable item AND the exact status Available. Anything else is out of stock or unknown."""
+    r = walmart_api.reading
+    hit = r(_walmart_item(20640569221, True, "Available"))
+    assert hit["stock"] is True and hit["signal"] == "api" and hit["price"] == 49.94 and hit["item_id"] == "20640569221"
+    for online, stock in ((True, "Not available"), (False, "Available"), (False, "Not available"), (True, "Out of stock"), (None, "Not available"), (True, "SOLD OUT")):
+        assert r(_walmart_item(1, online, stock))["stock"] is False, f"online={online} stock={stock!r} is not in stock"
+    for online, stock in ((True, "In stock"), (None, None), (True, ""), ("yes", "Available")):
+        assert r(_walmart_item(1, online, stock))["stock"] is None, f"online={online} stock={stock!r} is unknown, never an alert"
+    assert r({})["stock"] is None and r({})["item_id"] is None
+    assert r(_walmart_item(1, True, "Available", price="49.94"))["price"] is None, "a price that is not a number is dropped"
+    assert r({**_walmart_item(1, False, "Not available"), "marketplace": True, "sellerInfo": "ToyWiz"})["seller"] == "ToyWiz"
+    assert r(_walmart_item(1, True, "Available"))["seller"] is None, "a first-party offer names no seller"
+
+
+def test_the_walmart_api_asks_in_batches_and_never_prints_the_key():
+    import io
+    from contextlib import redirect_stdout
+    _, private = _rsa_pair()
+    auth = ("1de0df", private, "1")
+    keep = {k: os.environ.get(k) for k in ("WALMART_CONSUMER_ID", "WALMART_PRIVATE_KEY", "WALMART_KEY_VERSION", "WALMART_PUBLISHER_ID")}
+    for k in keep:
+        os.environ.pop(k, None)
+
+    class Http:
+        def __init__(self, answers):
+            self.answers, self.calls = list(answers), []
+
+        def get(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            answer = self.answers.pop(0) if self.answers else _Resp(200, "u", "{}")
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+    ids = [str(200000000 + n) for n in range(25)]
+    try:
+        http = Http([_Resp(200, "u", json.dumps({"items": [_walmart_item(int(i), True, "Available") for i in ids[:20]]})),
+                     _Resp(200, "u", json.dumps({"items": [_walmart_item(int(i), False, "Not available") for i in ids[20:]]}))])
+        found = walmart_api.fetch(ids + ["nope", "12"], http, auth=auth)
+        assert len(http.calls) == 2, "25 ids are two requests (20 is the documented maximum per call)"
+        assert http.calls[0][0].count(",") == 19 and "nope" not in http.calls[0][0]
+        assert "WM_SEC.AUTH_SIGNATURE" in http.calls[0][1]["headers"] and "WM_CONSUMER.ID" in http.calls[0][1]["headers"]
+        assert len(found) == 25 and found[ids[0]]["stock"] is True and found[ids[-1]]["stock"] is False
+        os.environ["WALMART_PUBLISHER_ID"] = "1234567"
+        tagged = Http([_Resp(200, "u", "{}")])
+        walmart_api.fetch([ids[0]], tagged, auth=auth)
+        assert "publisherId=1234567" in tagged.calls[0][0], "the Impact Radius id only tags the links"
+        os.environ.pop("WALMART_PUBLISHER_ID", None)
+        untouched = Http([])
+        assert walmart_api.fetch(ids, untouched, auth=None) == {} and untouched.calls == [], "no consumer id / private key: nothing is asked"
+        assert walmart_api.fetch([], Http([]), auth=auth) == {}, "no ids: nothing is asked"
+        out = io.StringIO()
+        with redirect_stdout(out):
+            leaky = Http([OSError(f"HTTPSConnectionPool: Max retries exceeded: /api-proxy/service/affil/product/v2/items?ids={ids[0]}&apiKey=x")])
+            assert walmart_api.fetch([ids[0]], leaky, auth=auth) == {}
+            assert walmart_api.fetch([ids[0]], Http([_Resp(403, "u", "{}")]), auth=auth) == {}
+            assert walmart_api.fetch([ids[0]], Http([_Resp(200, "u", "not json")]), auth=auth) == {}
+        printed = out.getvalue()
+        assert "PRIVATE KEY" not in printed and private.splitlines()[1] not in printed, "the private key must never be printed"
+        assert printed.count("falling back") == 3, printed
+    finally:
+        for k, v in keep.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+
+def test_the_watcher_reads_walmart_from_its_api_when_it_is_set_up():
+    """With the Walmart secrets set, an item id is answered by the API: no browser, no bot wall, no page request. Without them nothing changes."""
+    import tempfile
+    config = {"retailers": ["walmart"], "keywords": [], "seed_urls": {"walmart": [WALMART_30TH]}, "browser_retailers": ["walmart"]}
+    base = {"pokemon": True, "title": "Walmart Pokemon product", "last_seen": "2026-12-08T00:00:00+00:00", "in_stock": False}
+
+    class Browser:
+        def __init__(self):
+            self.calls = []
+
+        def check(self, url):
+            self.calls.append(url)
+            return {"stock": None, "title": "", "posted_at": None, "http_status": 200, "reason": "blocked", "signal": None, "price": None, "sku": None, "seller": None}
+
+    _, private = _rsa_pair()
+    keep = {k: os.environ.get(k) for k in ("WALMART_CONSUMER_ID", "WALMART_PRIVATE_KEY", "WALMART_KEY_VERSION")}
+    real_browser = monitor.BROWSER
+    monitor.BROWSER = Browser()
+    try:
+        os.environ.update({"WALMART_CONSUMER_ID": "1de0df", "WALMART_PRIVATE_KEY": private, "WALMART_KEY_VERSION": "1"})
+        answer = lambda u: _Resp(200, u, json.dumps({"items": [_walmart_item(20640569221, True, "Available")]}))
+        with tempfile.TemporaryDirectory() as d:
+            session, sent = _run_main(Path(d), config, {"schema_version": 4, f"walmart::{WALMART_30TH}": dict(base)}, {"api.walmart.com": answer}, cycle=0)
+            saved = json.loads((Path(d) / "state.json").read_text())
+            health = json.loads((Path(d) / "health.json").read_text())["walmart"]
+        cards = [c for c in sent if isinstance(c, dict)]
+        assert len(cards) == 1 and cards[0]["signal"] == "api" and cards[0]["confirmed"] is True, sent
+        assert monitor.BROWSER.calls == [], "the API answered: no browser, no bot wall"
+        assert not any("/ip/" in call for call in session.calls), "the API answered: no page request either"
+        assert saved[f"walmart::{WALMART_30TH}"]["in_stock"] is True and health["readable"] == 1, (saved, health)
+        # No secrets: the browser reads it, the wall is respected, and the plain page is still tried for a definite reading.
+        monitor.BROWSER.calls.clear()
+        for k in ("WALMART_CONSUMER_ID", "WALMART_PRIVATE_KEY"):
+            os.environ.pop(k, None)
+        sold = lambda u: _Resp(200, u, "<title>Pokemon ETB</title>Sold out online")
+        with tempfile.TemporaryDirectory() as d:
+            session, _ = _run_main(Path(d), config, {"schema_version": 4, f"walmart::{WALMART_30TH}": dict(base)}, {"walmart.com": sold}, cycle=0)
+        assert monitor.BROWSER.calls == [WALMART_30TH], "no secrets: the browser still reads it"
+        assert any("/ip/" in call for call in session.calls), "no secrets: the plain page is the second try, as before"
+    finally:
+        monitor.BROWSER = real_browser
+        monitor._BACKOFF_UNTIL.clear()
+        for k, v in keep.items():
+            os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+
+
 def test_a_marketplace_reseller_is_not_the_store_restocking():
     """Measured 2026-10-04: every Best Buy 'in stock' reading (Chaos Rising, Perfect Order, Pitch Black) was a third-party seller
     ('Sold & shipped by Shopville Inc / Collectors Emporium', 'More options from Marketplace sellers $94.99 - $155.94'), not Best Buy."""
@@ -2092,12 +2237,29 @@ def test_a_store_the_browser_cannot_read_still_gets_the_plain_page_tried():
         monitor.BROWSER = real_browser
 
 
-def test_the_restart_cron_avoids_the_top_of_the_hour():
-    """The scheduled run is the third restart layer, after the watcher's hand-over and the watchdog. GitHub drops or delays runs scheduled
-    at :00 under load, so both crons sit on an off minute."""
+def test_the_restart_cron_avoids_the_top_of_the_hour_and_only_restarts_the_watcher():
+    """The cron is the third restart layer, after the watcher's hand-over and the watchdog. It sits on an off minute (GitHub drops :00 runs
+    under load), and a fire runs the SHORT restart check, not a 55-minute watcher: a cron run in the watcher's group would be that group's
+    single pending run, and the watcher's own hand-over would replace it before it ever started."""
     for name, expected in (("monitor.yml", "9,39 * * * *"), ("watchdog.yml", "4,19,34,49 * * * *")):
         text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
         assert f'cron: "{expected}"' in text, f"{name} must not schedule on the congested top of the hour"
+    workflow = (ROOT / ".github" / "workflows" / "monitor.yml").read_text(encoding="utf-8")
+    ensure = workflow[workflow.index("  ensure:"):workflow.index("  check-stock:")]
+    assert "if: github.event_name == 'schedule'" in ensure and "python tools/ensure_watcher.py" in ensure, "a cron hit starts a watcher only when none is running"
+    assert "group: pokeping-restart" in ensure and "cancel-in-progress: false" in ensure, "the cron job has a group of its own, so it can never be replaced while pending"
+    assert "monitor_loop.py" not in ensure, "a cron hit must be a minute of checking, not a 55-minute watcher"
+    assert "monitor_loop.py" in workflow[workflow.index("  check-stock:"):], "the watcher still runs, on the hand-over's dispatch"
+    watcher = workflow[workflow.index("  check-stock:"):]
+    assert "if: github.event_name == 'workflow_dispatch'" in watcher, "the watcher job belongs to the hand-over, not the cron"
+
+
+def test_no_workflow_file_has_a_duplicate_key():
+    """Dec 8 2026: a second BESTBUY_API_KEY in monitor.yml made the file unparseable. GitHub rejects every run of an invalid workflow with no
+    jobs and never registers its cron at all, so no scheduled run had ever been created for this repo. Nothing else catches it."""
+    import subprocess
+    result = subprocess.run([sys.executable, "-B", "tools/check_workflows.py"], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert result.returncode == 0, f"a workflow file is not valid YAML: {result.stdout[-800:]}{result.stderr[-400:]}"
 
 
 def test_browser_stores_are_read_by_the_browser_and_the_rest_over_http():
@@ -2731,12 +2893,14 @@ def test_the_watcher_down_alarm_fires_once_and_clears_when_the_watcher_reports_a
 
 def test_the_scheduled_watcher_is_never_gated_on_the_tests():
     """Oct 5-19: check-stock needed validate, a data-dependent end-to-end failure skipped it on ~140 runs, and no alert was sent for two weeks.
-    The tests gate code changes (push, pull_request); the watcher (schedule, dispatch) starts without them."""
+    The tests gate code changes (push, pull_request); the cron's restart check and the watcher's own dispatch start without them."""
     workflow = (ROOT / ".github" / "workflows" / "monitor.yml").read_text(encoding="utf-8")
-    validate = workflow[workflow.index("  validate:"):workflow.index("  check-stock:")]
+    validate = workflow[workflow.index("  validate:"):workflow.index("  ensure:")]
+    ensure = workflow[workflow.index("  ensure:"):workflow.index("  check-stock:")]
     watcher = workflow[workflow.index("  check-stock:"):]
     assert "if: github.event_name == 'push' || github.event_name == 'pull_request'" in validate, "the tests run for code changes only"
-    assert "if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'" in watcher, "the watcher runs for schedule and dispatch only"
+    assert "if: github.event_name == 'schedule'" in ensure, "a cron hit runs the restart check"
+    assert "needs:" not in ensure.split("steps:")[0], "the cron job must not wait for the tests"
     assert "needs:" not in watcher.split("steps:")[0], "the watcher must not wait for (or be skipped by) the test job"
     assert "needs:" not in validate.split("steps:")[0]
 
@@ -2747,7 +2911,7 @@ def test_the_watcher_never_shares_a_concurrency_group_with_test_runs():
     workflow = (ROOT / ".github" / "workflows" / "monitor.yml").read_text(encoding="utf-8")
     block = workflow[workflow.index("concurrency:"):workflow.index("jobs:")]
     group = re.search(r"group: (.+)", block).group(1)
-    assert "'schedule'" in group and "'workflow_dispatch'" in group and "pokeping-watcher" in group, "the watcher (schedule / dispatch) has its own group"
+    assert "'workflow_dispatch'" in group and "pokeping-watcher" in group, "the watcher (dispatch / hand-over) has its own group"
     assert "pokeping-tests-" in group and "github.ref" in group, "test runs (push / pull_request) use a different group per ref"
     assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in block, "a running watcher is never cancelled by a newer run; only superseded PR test runs are"
     names = re.findall(r"^\s+group: (.+)$", "\n".join((p.read_text(encoding="utf-8") for p in (ROOT / ".github" / "workflows").glob("*.yml"))), re.M)
@@ -2877,6 +3041,8 @@ if __name__ == "__main__":
     test_the_watchdog_starts_a_watcher_only_when_none_is_running_or_queued()
     test_the_watcher_down_alarm_fires_once_and_clears_when_the_watcher_reports_again()
     test_the_scheduled_watcher_is_never_gated_on_the_tests()
+    test_the_restart_cron_avoids_the_top_of_the_hour_and_only_restarts_the_watcher()
+    test_no_workflow_file_has_a_duplicate_key()
     test_the_watcher_never_shares_a_concurrency_group_with_test_runs()
     test_the_deploy_verifier_passes_a_good_site_and_fails_a_broken_one()
     test_browser_stores_are_read_gently()
@@ -2899,6 +3065,10 @@ if __name__ == "__main__":
     test_best_buy_api_fetch_batches_one_request_and_never_leaks_the_key()
     test_the_watcher_uses_the_best_buy_api_and_falls_back_to_the_browser()
     test_the_best_buy_key_reaches_the_watcher_and_search_builds_a_safe_query()
+    test_the_walmart_api_signature_is_the_one_walmart_documents()
+    test_the_walmart_api_status_rules_are_strict()
+    test_the_walmart_api_asks_in_batches_and_never_prints_the_key()
+    test_the_watcher_reads_walmart_from_its_api_when_it_is_set_up()
     test_a_marketplace_reseller_is_not_the_store_restocking()
     test_a_reseller_listing_never_alerts_and_clears_a_stale_in_stock_state()
     test_a_new_listing_alert_uses_up_that_stay()
