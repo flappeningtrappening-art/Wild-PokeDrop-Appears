@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:07:17.132419+00:00",
+  "updated_at": "2026-12-08T21:08:24.919583+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -21,9 +21,10 @@
           "since": "2026-12-08T20:39:28.250578+00:00"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 149.93,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "blocked"
+          "since": "2026-12-08T21:07:49.849749+00:00"
         },
         "gamestop": {
           "state": "out",
@@ -149,10 +150,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 89.39,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-          "since": "2026-12-08T20:53:28.982436+00:00"
+          "reason": "blocked"
         },
         "gamestop": {
           "state": "out",
@@ -458,9 +458,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 469.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "no_signal"
+          "since": "2026-12-08T21:07:49.849749+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -489,9 +490,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 469.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "no_signal"
+          "since": "2026-12-08T21:07:49.849749+00:00"
         },
         "gamestop": {
           "state": "in_stock",
