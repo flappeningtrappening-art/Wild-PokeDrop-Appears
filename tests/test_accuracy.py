@@ -2532,7 +2532,8 @@ def test_store_hours_flip_to_open_and_closed_live_in_a_real_browser():
     server = HTTPServer(("127.0.0.1", 0), Quiet)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/"
-    walmart = "Walmart Supercenter Alamogordo"
+    # The route page lists the Las Cruces stops (it used to start in Alamogordo). Same 6:00 AM–11:00 PM hours, so the clock assertions stand.
+    walmart = "Walmart Supercenter Walton Blvd"
     try:
         with pw_api.sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
