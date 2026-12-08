@@ -12,6 +12,27 @@ if str(ROOT / "bot") not in sys.path:
 
 from datetime import timedelta
 
+import traceback
+
+
+def _annotate_failure(exc_type, exc, tb):
+    """GitHub shows an ::error workflow command as an annotation on the run, next to the file and test that failed.
+
+    Without it a red run says only "Process completed with exit code 1" to anyone who reads the Checks tab or the API, and the one line
+    that says WHICH test broke is buried in a log that needs a signed-in browser. Nothing else about the run changes.
+    """
+    name, frame = "tests/test_accuracy.py", tb
+    while frame is not None:
+        code = frame.tb_frame.f_code
+        if str(code.co_filename).endswith("test_accuracy.py") and code.co_name.startswith("test_"):
+            name = code.co_name
+        frame = frame.tb_next
+    print(f"::error file=tests/test_accuracy.py,title={name}::{type(exc).__name__}: {str(exc)[:900]}")
+    traceback.print_exception(exc_type, exc, tb)
+
+
+sys.excepthook = _annotate_failure
+
 import monitor
 monitor.CONFIRM_DELAY = 0  # tests never wait
 import monitor_loop
