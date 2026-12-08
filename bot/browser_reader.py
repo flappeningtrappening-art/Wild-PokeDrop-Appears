@@ -10,11 +10,17 @@ from __future__ import annotations
 
 import re
 import time
+from urllib.parse import urlparse
 
 import sellers
 
 WALLS = (r"px-captcha", r"press\s*&\s*hold", r"access denied", r"queue-it", r"you are in line", r"just a moment",
          r"verify you are (a )?human", r"robot or human", r"pardon our interruption", r"attention required")
+# A real Chrome is installed on GitHub's runner and looks like the browser the stores expect; the bundled headless shell is the fallback.
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+# A visitor's first click on walmart.com is the store's front page, and the store hands out its normal browsing cookies there before the
+# product page is asked for. That is a page visit, not a way past anything: a captcha or a block page is still reported as blocked.
+WARMUP = {"www.walmart.com": "https://www.walmart.com/"}
 BUY = re.compile(r"^(add to (cart|bag|basket))$", re.I)
 NOT_AVAILABLE = re.compile(r"^(sold out|unavailable|currently unavailable|out of stock|coming soon|notify me|check stores|find in store|see details)$", re.I)
 
@@ -24,7 +30,17 @@ RETRY_PAUSE = 3.0   # seconds before the single reload of a half-loaded page
 
 
 def is_wall(snapshot):
-    return bool(snapshot.get("walls")) or any(re.search(w, snapshot.get("title") or "", re.I) for w in WALLS)
+    """A challenge the visitor was actually shown, a block-page redirect, or a wall named in the title.
+
+    It is deliberately NOT "the page's source mentions a captcha": Target ships the PerimeterX scaffolding inside every product page, so
+    a source scan called every readable Target page a wall and Target was never readable at all (health.json: readable 0 for weeks).
+    """
+    if snapshot.get("walls"):
+        return True
+    url = (snapshot.get("final_url") or snapshot.get("url") or "").lower()
+    if "/blocked" in url:
+        return True   # Walmart answers a bot with a 307 to /blocked and the page itself may look innocent
+    return any(re.search(w, snapshot.get("title") or "", re.I) for w in WALLS)
 
 
 def classify_rendered(snapshot):
@@ -52,9 +68,23 @@ class BrowserReader:
         from playwright.sync_api import sync_playwright
         self.wait_ms = wait_ms
         self.wait_until = wait_until
+        self._warmed = set()
         self._pw = sync_playwright().start()
-        self._browser = self._pw.chromium.launch(headless=True)
-        self._context = self._browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US", timezone_id="America/Denver")
+        self._browser = self._launch()
+        self._context = self._browser.new_context(viewport={"width": 1280, "height": 900}, locale="en-US", timezone_id="America/Denver",
+                                                  user_agent=USER_AGENT)
+
+    def _launch(self):
+        """The store's real Chrome when this machine has it (GitHub's runner does), else Playwright's bundled Chromium."""
+        failure = None
+        for options in ({"channel": "chrome"}, {}):
+            try:
+                browser = self._pw.chromium.launch(headless=True, **options)
+                print(f"browser reader: {'system Chrome' if options else 'bundled Chromium'}")
+                return browser
+            except Exception as exc:  # no channel / not installed: the next option
+                failure = exc
+        raise failure
         # Reading a button needs no pictures, fonts or video: skipping them makes heavy store pages load in a fraction of the time.
         self._context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
 
@@ -84,13 +114,31 @@ class BrowserReader:
       const soldBy = /Sold\\s*(?:&|and)\\s*shipped by\\s*\\n+\\s*([^\\n]{1,80})/i;
       const addAt = bodyText.search(/Add to cart/i);
       const sm = (addAt >= 0 ? soldBy.exec(bodyText.slice(addAt)) : null) || soldBy.exec(bodyText);
+      // A captcha counts only when it is on screen and big enough to be the thing in front of the visitor. Hidden scaffolding and a
+      // one-pixel sentinel are not a wall, which is exactly how Target's own product pages are built.
+      const shown = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 120 && r.height > 80 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity || 1) > 0.05; };
+      const challenge = Array.from(document.querySelectorAll('#px-captcha, iframe[src*=captcha], iframe[src*=px-cdn], iframe[src*=challenge], [class*=captcha]')).some(shown);
       return {seller: sm ? sm[1].trim() : null, sku: ldSku || (skuMatch ? skuMatch[1] : null), sku_ld: ldSku, sku_text: skuMatch ? skuMatch[1] : null, title: document.title.slice(0, 160), text: (document.body ? document.body.innerText : '').slice(0, 150000),
-              captchaNode: !!document.querySelector('#px-captcha, [id*=captcha], iframe[src*=captcha]'), buttons};
+              challenge, buttons};
     }"""
     READY = "() => Array.from(document.querySelectorAll('button')).some(b => /^(add to (cart|bag|basket)|sold out|unavailable|coming soon|check stores|notify me)$/i.test((b.innerText||'').trim()))"
 
+    def _warm_up(self, url):
+        """One front-page visit per store per session, before its first product page (see WARMUP)."""
+        host = urlparse(url).netloc.lower()
+        if host not in WARMUP or host in self._warmed:
+            return
+        self._warmed.add(host)
+        try:
+            page = self._context.new_page()
+            page.goto(WARMUP[host], wait_until="domcontentloaded", timeout=20000)
+            page.close()
+        except Exception as exc:
+            print(f"  warm-up on {host} did not finish: {str(exc)[:120]}")
+
     def snapshot(self, url, wait_ms=None):
         wait_ms = self.wait_ms if wait_ms is None else wait_ms
+        self._warm_up(url)
         page = self._context.new_page()
         page.set_default_timeout(15000)
         row = {"url": url}
@@ -101,6 +149,7 @@ class BrowserReader:
             except Exception:
                 pass
             row["status"] = response.status if response else None
+            row["final_url"] = page.url
             data = page.evaluate(self.COLLECT)
             text = data["text"]
             row["title"] = data["title"]
@@ -108,7 +157,8 @@ class BrowserReader:
             row["sku"] = data.get("sku")
             row["sku_ld"], row["sku_text"] = data.get("sku_ld"), data.get("sku_text")
             row["body_chars"] = len(text)
-            haystack = text + (" px-captcha" if data["captchaNode"] else "")
+            row["challenge"] = bool(data.get("challenge"))
+            haystack = text + (" px-captcha" if row["challenge"] else "")
             row["walls"] = [w for w in WALLS if re.search(w, haystack, re.I)]
             row["buttons"] = [b for b in data["buttons"] if BUY.match(b["label"]) or NOT_AVAILABLE.match(b["label"])]
             price = re.search(r"\$\s?([0-9]{1,4}(?:,[0-9]{3})*\.[0-9]{2})", text)

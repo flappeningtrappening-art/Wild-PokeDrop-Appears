@@ -9,7 +9,9 @@ on:
     workflows: ["Pokemon Stock Monitor"]
     types: [completed]
   schedule:
-    - cron: "*/15 * * * *"
+    # Off the top of the hour on purpose: GitHub drops or delays runs scheduled at :00 under load, and this is the layer that has to work
+    # when the watcher's own hand-over did not.
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
       drill:

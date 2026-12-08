@@ -492,6 +492,10 @@ def main(discover=True, cycle=0):
     discovery_budget = float(config.get("discovery_budget_seconds", 120))   # stock checks come first; keyword discovery gets what is left
     started = time.monotonic()
     is_hot = lambda url: any(h in url.lower() for h in hot)
+    def hot_listing(url, previous):
+        """Hot = a tracked release, whatever the URL looks like. Target's links carry no product name (…/p/-/A-1010892076), so matching the
+        URL alone put the 30th Celebration ETB on the calm 10-minute rhythm while the same product at Best Buy was read every 2 minutes."""
+        return is_hot(url) or any(h in (previous.get("title") or "").lower() for h in hot)
     by_hot = lambda urls: sorted(urls, key=lambda u: not is_hot(u))  # hot listings first, so a slow cycle never starves them
     ping = os.environ.get("DISCORD_PING", "").lower() in ("1", "true", "yes")
     map_url = config.get("map_url", "")
@@ -534,7 +538,7 @@ def main(discover=True, cycle=0):
             via_browser = (BROWSER is not None and retailer in browser_retailers) and not via_api
             # Something in stock is "hot" whatever it is: it must be re-read often so it stays on Live online (hidden after 5 minutes without a
             # check) and so a sell-out shows quickly. Calm out-of-stock pages keep the slow rhythm.
-            hot_now = is_hot(url) or previous.get("in_stock") is True
+            hot_now = hot_listing(url, previous) or previous.get("in_stock") is True
             period = (browser_hot_every if hot_now else browser_slow_every) if via_browser else (1 if hot_now else slow_every)
             if cycle % period != 0:
                 return  # a calmer listing, or a browser-read page: checked on its own rhythm
@@ -550,7 +554,16 @@ def main(discover=True, cycle=0):
                     again = bestbuy_api.fetch({api_sku}, os.environ.get("BESTBUY_API_KEY", ""), http, timeout)
                     return dict(again.get(api_sku) or {"stock": None, "title": "", "posted_at": None, "http_status": None, "reason": "error", "signal": None, "price": None, "sku": api_sku, "seller": None})
             else:
-                read = (lambda: BROWSER.check(url)) if via_browser else (lambda: check_product_page(http, retailer, url, timeout))
+                def read():
+                    row = BROWSER.check(url) if via_browser else check_product_page(http, retailer, url, timeout)
+                    # A browser that is walled off, or that gets an empty stub, is not the end: the plain page sometimes answers where the
+                    # browser cannot (and the other way round). Only a definite reading is taken from the second try.
+                    if via_browser and row["stock"] is None:
+                        plain = check_product_page(http, retailer, url, timeout)
+                        if plain["stock"] is not None:
+                            print(f"  {retailer}: the browser could not read it ({row['reason']}); the plain page could")
+                            return plain
+                    return row
             result = read()
             if via_browser:
                 failures = browser_run["failures"] + 1 if result["reason"] in ("error", "blocked") else 0
@@ -575,7 +588,13 @@ def main(discover=True, cycle=0):
                 counts["readable"] += 1
                 streak = 0
             else:
-                counts["blocked" if reason == "blocked" or reason.startswith("http_") else "errors"] += 1
+                # "Unreadable" is one thing whatever the shape of it: a wall, an HTTP error, Target's JavaScript-only placeholder
+                # (the disabled Add to cart) or a page with no buy button yet. Counting the last two as "errors" hid the fact that the
+                # store was simply out of sight.
+                if reason == "blocked" or reason.startswith("http_") or reason in ("cart_disabled", "no_signal"):
+                    counts["blocked"] += 1
+                else:
+                    counts["errors"] += 1
                 streak += 1
             title = result["title"] if is_pokemon(result["title"] + " " + url) else f"{retailer.title()} Pokémon product"
             posted_at = result.get("posted_at")

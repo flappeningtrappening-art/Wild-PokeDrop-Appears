@@ -1994,7 +1994,9 @@ def test_browser_reader_decides_from_the_visible_buy_button_on_real_pages():
     # Captured from GitHub's runner on 2026-10-04 with a real headless browser.
     assert c(rows["bestbuy_30th_etb"]) == (False, "ok", None), "a disabled Unavailable button is not in stock (Best Buy's JSON-LD said InStock)"
     assert c(rows["bestbuy_pitch_black_etb"]) == (True, "ok", "browser"), "an enabled, visible Add to cart is in stock"
-    assert c(rows["target_30th_etb"]) == (None, "blocked", None), "Target's press-and-hold wall is blocked, even though a hidden Add to cart sits behind it"
+    # This capture recorded Target as a wall from the page's SOURCE (it contains PerimeterX scaffolding), not from anything on screen; that
+    # rule would have made Target permanently unreadable. A recorded wall still wins here, and the on-screen rule is tested below.
+    assert c(rows["target_30th_etb"]) == (None, "blocked", None)
     assert c(rows["walmart_30th_etb"]) == (None, "blocked", None)
     assert c(rows["gamestop_pitch_black_etb"]) == (None, "blocked", None), "Cloudflare's 'Attention Required' page is a block page"
     assert c(rows["pokemoncenter_home"]) == (None, "blocked", None) and c(rows["pokemoncenter_tcg"]) == (None, "blocked", None), "an empty page is a block page, never 'out of stock'"
@@ -2009,6 +2011,72 @@ def test_browser_reader_decides_from_the_visible_buy_button_on_real_pages():
     assert c(page(btn("Add to cart"), walls=["px-captcha"])) == (None, "blocked", None)
     assert c({"error": "timeout"}) == (None, "error", None)
     assert c(page(btn("Add to cart"), title="Access Denied")) == (None, "blocked", None), "a wall named in the title is a wall"
+
+
+def test_a_captcha_that_is_not_on_screen_is_not_a_wall():
+    """Target ships the PerimeterX captcha scaffolding inside every product page. Scanning the page for the word made every Target read
+    "blocked" (health.json: checked 2, readable 0, errors 2, for weeks), while the page itself was a normal product page with a visible,
+    enabled Add to cart. A wall is what the visitor is shown, a /blocked redirect, or a wall named in the title."""
+    c = browser_reader.classify_rendered
+    buy = {"label": "Add to cart", "visible": True, "enabled": True}
+    target = {"url": "https://www.target.com/p/-/A-1010892076", "final_url": "https://www.target.com/p/-/A-1010892076",
+              "title": "Pokémon Trading Card Game: 30th Celebration Elite Trainer Box : Target", "body_chars": 1998,
+              "walls": [], "challenge": False, "buttons": [buy]}
+    assert c(target) == (True, "ok", "browser"), "a readable Target product page is not a wall"
+    assert c({**target, "challenge": True, "walls": ["px-captcha"]}) == (None, "blocked", None), "the challenge on screen is still a wall"
+    assert c({**target, "final_url": "https://www.walmart.com/blocked?url=L2lwLzE"}) == (None, "blocked", None), "a /blocked redirect is a wall even when the page looks innocent"
+    assert c({**target, "title": "Robot or human?", "buttons": []}) == (None, "blocked", None)
+    assert c({**target, "challenge": True, "buttons": []}) == (None, "blocked", None)
+
+
+def test_the_two_main_stores_are_read_by_the_browser():
+    """Target fills its stock in with JavaScript behind a disabled placeholder, and Walmart answers a plain request with a /blocked bounce;
+    both are readable in a real browser. If this ever goes back to plain HTTP only, the two stores the alerts are for go silent again."""
+    cfg = json.loads((ROOT / "config" / "search_config.json").read_text(encoding="utf-8"))
+    assert {"target", "walmart"} <= set(cfg["browser_retailers"]), cfg["browser_retailers"]
+    assert cfg.get("cycle_budget_seconds", 0) >= 120, "a cycle that reads three stores in a browser needs the time for it"
+
+
+def test_a_store_the_browser_cannot_read_still_gets_the_plain_page_tried():
+    """A wall or an empty stub in the browser must not end the check: the plain page is tried, and only a DEFINITE reading from it is used.
+    When neither can see the page, it is counted as blocked (out of sight), not as an error."""
+    import tempfile
+    url = "https://www.target.com/p/-/A-1011483406"
+    config = {"retailers": ["target"], "keywords": [], "seed_urls": {"target": [url]}, "browser_retailers": ["target"]}
+
+    class BlockedBrowser:
+        def __init__(self):
+            self.calls = 0
+        def check(self, u):
+            self.calls += 1
+            return {"stock": None, "title": "", "posted_at": None, "http_status": 200, "reason": "blocked", "signal": None, "price": None, "sku": None, "seller": None}
+
+    sold = lambda u: _Resp(200, u, "<title>Pokemon ETB : Target</title>Sold out online")
+    placeholder = lambda u: _Resp(200, u, '<title>Pokemon ETB : Target</title><button type="button" disabled="">Add to cart</button>')
+    browser, real_browser = BlockedBrowser(), monitor.BROWSER
+    monitor.BROWSER = browser
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            _run_main(Path(d), config, {"schema_version": 4}, {"target.com": sold})
+            entry = json.loads((Path(d) / "state.json").read_text())[f"target::{url}"]
+            health = json.loads((Path(d) / "health.json").read_text())["target"]
+        assert browser.calls == 1 and entry["in_stock"] is False and entry["reason"] == "ok", entry
+        assert health["readable"] == 1 and health["blocked"] == 0, health
+        browser.calls = 0
+        with tempfile.TemporaryDirectory() as d:
+            _run_main(Path(d), config, {"schema_version": 4}, {"target.com": placeholder})
+            health = json.loads((Path(d) / "health.json").read_text())["target"]
+        assert health["blocked"] == 1 and health["errors"] == 0, f"out of sight is blocked, never an error: {health}"
+    finally:
+        monitor.BROWSER = real_browser
+
+
+def test_the_restart_cron_avoids_the_top_of_the_hour():
+    """The scheduled run is the third restart layer, after the watcher's hand-over and the watchdog. GitHub drops or delays runs scheduled
+    at :00 under load, so both crons sit on an off minute."""
+    for name, expected in (("monitor.yml", "9,39 * * * *"), ("watchdog.yml", "4,19,34,49 * * * *")):
+        text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        assert f'cron: "{expected}"' in text, f"{name} must not schedule on the congested top of the hour"
 
 
 def test_browser_stores_are_read_by_the_browser_and_the_rest_over_http():
@@ -2077,7 +2145,7 @@ def test_the_browser_starts_only_when_enabled_and_failure_is_harmless():
             browser_reader.BrowserReader = real_cls
         assert monitor.BROWSER is None, "a missing browser must not stop the watcher"
         cfg = json.loads((ROOT / "config" / "search_config.json").read_text(encoding="utf-8"))
-        assert cfg["browser_retailers"] == ["bestbuy"] and len(cfg["seed_urls"]["bestbuy"]) >= 6
+        assert "bestbuy" in cfg["browser_retailers"] and len(cfg["seed_urls"]["bestbuy"]) >= 6
         for url in cfg["seed_urls"]["bestbuy"]:
             assert monitor.retailer_url_is_valid("bestbuy", url), url
         workflow = (ROOT / ".github" / "workflows" / "monitor.yml").read_text(encoding="utf-8")
@@ -2636,7 +2704,7 @@ def test_the_watcher_down_alarm_fires_once_and_clears_when_the_watcher_reports_a
             os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
     workflow = (ROOT / ".github" / "workflows" / "watchdog.yml").read_text(encoding="utf-8")
     assert "issues: write" in workflow and "DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}" in workflow and "DISCORD_PING: ${{ secrets.DISCORD_PING }}" in workflow
-    assert 'cron: "*/15 * * * *"' in workflow and "inputs.drill" in workflow and "python tools/ensure_watcher.py" in workflow, "the alarm also runs on a timer and can be rehearsed"
+    assert 'cron: "4,19,34,49 * * * *"' in workflow and "inputs.drill" in workflow and "python tools/ensure_watcher.py" in workflow, "the alarm also runs on a timer and can be rehearsed"
 
 
 def test_the_scheduled_watcher_is_never_gated_on_the_tests():

@@ -21,7 +21,10 @@ on:
       - "requirements.txt"
       - ".github/workflows/**"
   schedule:
-    - cron: "*/30 * * * *"
+    # The third restart layer, after the watcher's own hand-over and the watchdog. It is deliberately NOT on :00/:30: GitHub drops or delays
+    # scheduled runs at the top of the hour under load (and a schedule only exists at all while this file parses - a duplicate key here is
+    # what stopped the watcher on Dec 8).
+    - cron: "9,39 * * * *"
   workflow_dispatch:
 
 permissions:

@@ -358,11 +358,13 @@
   ],
   "slow_every": 3,
   "browser_retailers": [
-    "bestbuy"
+    "bestbuy",
+    "target",
+    "walmart"
   ],
   "browser_hot_every": 4,
-  "browser_slow_every": 20,
-  "cycle_budget_seconds": 75,
+  "browser_slow_every": 10,
+  "cycle_budget_seconds": 150,
   "bestbuy_skus": {
     "JJG2TL8XCJ": "6685559",
     "JJG2TL8J45": "6678361"
