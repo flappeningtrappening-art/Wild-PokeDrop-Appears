@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T19:47:08.151207+00:00",
+  "updated_at": "2026-12-08T19:48:28.384859+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -20,9 +20,10 @@
           "reason": "blocked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 149.93,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "no_signal"
+          "since": "2026-12-08T19:47:40.846383+00:00"
         },
         "gamestop": {
           "state": "out",
@@ -50,10 +51,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 99.95,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-          "since": "2026-12-08T19:45:56.262067+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
@@ -145,10 +145,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 89.39,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-          "since": "2026-12-08T19:38:01.988687+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "out",
