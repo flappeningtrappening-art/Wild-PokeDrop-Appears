@@ -42,13 +42,25 @@
 .state-closed { color: var(--alert); font-weight: 700; }
 .state-open { color: var(--ok); font-weight: 700; }
 
-.pin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(30, 26, 21, .4); }
+.pin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(236, 231, 245, .9); box-shadow: 0 1px 5px rgba(0, 0, 0, .6); }
 .pin.selected { width: 24px; height: 24px; margin: -4px 0 0 -4px; box-shadow: 0 0 0 5px rgba(177, 140, 255, .38), 0 1px 6px rgba(0, 0, 0, .5); }
-.pin.home { background: var(--live); border-color: #fff; }
+.pin.home { background: var(--live); border-color: var(--ink); }
 .leaflet-popup-content-wrapper { background: var(--panel); color: var(--text); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
 .leaflet-popup-tip { background: var(--panel); }
 .leaflet-popup-content { margin: 10px 12px; font: 14px/1.5 var(--body); }
 .leaflet-popup-content b { font-family: var(--display); font-size: 1.05rem; }
+
+/* Leaflet ships white chrome; on a dark basemap it is the brightest thing on the page. */
+.leaflet-container { background: #100a1a; font-family: var(--body); }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--panel); color: var(--ink); border-bottom-color: var(--line); }
+.leaflet-bar a:hover { background: var(--panel-2); }
+.leaflet-bar { border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+.leaflet-control-attribution { background: rgba(21, 13, 34, .82) !important; color: var(--muted); }
+.leaflet-control-attribution a { color: var(--live); }
+.leaflet-tooltip { background: var(--panel); color: var(--text); border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+.leaflet-tooltip-top:before { border-top-color: var(--line-strong); }
+.leaflet-popup-close-button { color: var(--muted) !important; }
+.leaflet-popup-close-button:hover { color: var(--ink) !important; }
 
 @media (max-width: 800px) {
   .map-page { height: 100dvh; }

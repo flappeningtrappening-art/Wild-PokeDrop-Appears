@@ -2,6 +2,7 @@
    Deep amethyst: a base dark enough for a phone at night, purple enough to have a personality.
    Every surface is a purple-black; text and accents are the only things that glow. */
 :root {
+  color-scheme: dark;
   --paper: #150d22;
   --paper-2: #1f1633;
   --ink: #ece7f5;
