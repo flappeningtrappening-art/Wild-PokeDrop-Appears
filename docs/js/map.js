@@ -17,7 +17,7 @@
      the quotes below and nothing else changes. It is visible in the page source
      either way, so restrict it by Referer in the CARTO dashboard (and give
      localhost its own key) instead of treating it as a secret. */
-  const BASEMAP_KEY = "";
+  const BASEMAP_KEY = "cb1_5n5l_1_442c5dc0c26cef3d517d8358";
   const BASEMAP_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png" + (BASEMAP_KEY ? "?key=" + encodeURIComponent(BASEMAP_KEY) : "");
 
   L.tileLayer(BASEMAP_URL, {
