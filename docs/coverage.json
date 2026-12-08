@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T19:36:38.140215+00:00",
+  "updated_at": "2026-12-08T19:40:32.696691+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -10,7 +10,9 @@
       "market_url": "https://www.tcgplayer.com/product/704143",
       "retailers": {
         "target": {
-          "state": "not_tracked"
+          "state": "out",
+          "price": null,
+          "url": "https://www.target.com/p/-/A-1010892076"
         },
         "walmart": {
           "state": "unreadable",
@@ -18,9 +20,10 @@
           "reason": "blocked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 149.93,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "no_signal"
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "gamestop": {
           "state": "out",
@@ -48,14 +51,16 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 99.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-          "reason": "error"
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "gamestop": {
-          "state": "out",
+          "state": "in_stock",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/20037568.html"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/450739.html",
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -80,7 +85,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
-          "reason": "error"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "out",
@@ -102,15 +107,18 @@
       "market_url": "https://www.tcgplayer.com/product/692947",
       "retailers": {
         "target": {
-          "state": "not_tracked"
+          "state": "out",
+          "price": null,
+          "url": "https://www.target.com/p/-/A-1011483406"
         },
         "walmart": {
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 118.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "reason": "no_signal"
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -139,9 +147,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 89.39,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-          "reason": "error"
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "gamestop": {
           "state": "out",
@@ -228,9 +237,10 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "out",
-          "price": 69.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-elite-trainer-box/20023792.html"
+          "state": "in_stock",
+          "price": 89.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-flowing-fists-elite-trainer-box/454725.html",
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -256,9 +266,10 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "out",
+          "state": "in_stock",
           "price": 159.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-prismatic-evolutions-elite-trainer-box/20018505.html"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-prismatic-evolutions-elite-trainer-box/417631.html",
+          "since": "2026-12-08T19:38:01.988687+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",

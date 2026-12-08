@@ -184,10 +184,10 @@
   "auto:delta reign elite trainer box": {
     "market": 77.66,
     "low": 14.0,
-    "listings": 226,
+    "listings": 224,
     "name": "Delta Reign Elite Trainer Box",
     "product_id": 712102,
-    "updated_at": "2026-12-08T19:30:16.303086+00:00"
+    "updated_at": "2026-12-08T19:40:36.264263+00:00"
   },
   "auto:prismatic evolutions elite trainer box": {
     "market": 121.04,
@@ -195,7 +195,7 @@
     "listings": 284,
     "name": "Prismatic Evolutions Elite Trainer Box",
     "product_id": 593355,
-    "updated_at": "2026-12-08T19:30:16.303086+00:00"
+    "updated_at": "2026-12-08T19:40:37.367945+00:00"
   },
   "auto:phantasmal flames elite trainer box": {
     "market": 151.35,
@@ -280,5 +280,13 @@
     "name": "30th Celebration Elite Trainer Box",
     "product_id": 704143,
     "updated_at": "2026-11-25T01:36:33.314062+00:00"
+  },
+  "auto:flowing fists elite trainer box": {
+    "market": 98.34,
+    "low": 74.99,
+    "listings": 43,
+    "name": "Flowing Fists Elite Trainer Box",
+    "product_id": 735050,
+    "updated_at": "2026-12-08T19:40:34.084788+00:00"
   }
 }
