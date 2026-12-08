@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:05:52.911621+00:00",
+  "updated_at": "2026-12-08T21:07:17.132419+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -83,9 +83,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 95.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
-          "reason": "no_signal"
+          "since": "2026-12-08T21:06:26.628452+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -116,9 +117,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 118.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "reason": "blocked"
+          "since": "2026-12-08T21:06:26.628452+00:00"
         },
         "gamestop": {
           "state": "in_stock",
