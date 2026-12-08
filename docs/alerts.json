@@ -1,5 +1,22 @@
 [
   {
+    "ts": "2026-12-08T20:57:25.678984+00:00",
+    "detected_at": "2026-12-08T20:57:25.678984+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-08T21:12:25.678984+00:00",
+    "kind": "stock",
+    "retailer": "bestbuy",
+    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Elite Trainer Box - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 149.93,
+    "msrp": 49.99,
+    "signal": "browser",
+    "stores": []
+  },
+  {
     "ts": "2026-12-08T20:53:28.982436+00:00",
     "detected_at": "2026-12-08T20:53:28.982436+00:00",
     "posted_at": null,
