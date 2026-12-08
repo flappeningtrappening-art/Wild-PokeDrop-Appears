@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-08T20:21:56.642343+00:00",
+  "updated_at": "2026-12-08T20:24:26.646656+00:00",
   "rows": [
     {
       "id": "30th-celebration",
       "label": "30th Celebration",
       "msrp": 49.99,
-      "market": 124.77,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market": 124.97,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/704143",
       "retailers": {
         "target": {
@@ -39,8 +39,8 @@
       "id": "delta-reign",
       "label": "Delta Reign",
       "msrp": null,
-      "market": 77.88,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market": 77.87,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/712102",
       "retailers": {
         "target": {
@@ -50,10 +50,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 99.95,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-          "since": "2026-12-08T20:19:42.076289+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
@@ -72,7 +71,7 @@
       "label": "Chaos Rising",
       "msrp": null,
       "market": 72.6,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/684450",
       "retailers": {
         "target": {
@@ -82,10 +81,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 95.0,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
-          "since": "2026-12-08T20:19:42.076289+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
@@ -104,7 +102,7 @@
       "label": "Pitch Black",
       "msrp": null,
       "market": 78.06,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/692947",
       "retailers": {
         "target": {
@@ -136,8 +134,8 @@
       "id": "perfect-order",
       "label": "Perfect Order",
       "msrp": null,
-      "market": 64.65,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market": 64.29,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/672401",
       "retailers": {
         "target": {
@@ -166,8 +164,8 @@
       "id": "ascended-heroes",
       "label": "Ascended Heroes",
       "msrp": null,
-      "market": 127.07,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market": 127.16,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/668496",
       "retailers": {
         "target": {
@@ -195,7 +193,7 @@
       "label": "Phantasmal Flames",
       "msrp": null,
       "market": 151.76,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/654136",
       "retailers": {
         "target": {
@@ -222,9 +220,9 @@
       "id": "mega-evolution",
       "label": "Mega Evolution",
       "msrp": null,
-      "market": 124.23,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
-      "market_url": "https://www.tcgplayer.com/product/648394",
+      "market": 119.06,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
+      "market_url": "https://www.tcgplayer.com/product/644279",
       "retailers": {
         "target": {
           "state": "not_tracked"
@@ -252,7 +250,7 @@
       "label": "Prismatic Evolutions",
       "msrp": null,
       "market": 121.04,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/593355",
       "retailers": {
         "target": {
@@ -281,7 +279,7 @@
       "label": "Destined Rivals",
       "msrp": null,
       "market": 110.94,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/624676",
       "retailers": {
         "target": {
@@ -311,7 +309,7 @@
       "label": "Black Bolt",
       "msrp": null,
       "market": 154.79,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/630686",
       "retailers": {
         "target": {
@@ -337,7 +335,7 @@
       "label": "White Flare",
       "msrp": null,
       "market": 142.63,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/630689",
       "retailers": {
         "target": {
@@ -365,7 +363,7 @@
       "label": "Journey Together",
       "msrp": null,
       "market": 135.84,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/610930",
       "retailers": {
         "target": {
@@ -391,7 +389,7 @@
       "label": "Surging Sparks",
       "msrp": null,
       "market": 127.78,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/565630",
       "retailers": {
         "target": {
@@ -419,7 +417,7 @@
       "label": "151",
       "msrp": null,
       "market": 484.45,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/503313",
       "retailers": {
         "target": {
@@ -444,8 +442,8 @@
       "id": "30th-upc-day",
       "label": "30th Celebration UPC (Day, Espeon)",
       "msrp": 179.99,
-      "market": 283.64,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market": 283.51,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/704190",
       "retailers": {
         "target": {
@@ -455,10 +453,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 549.0,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "since": "2026-12-08T20:17:40.620645+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
@@ -476,8 +473,8 @@
       "id": "30th-upc-night",
       "label": "30th Celebration UPC (Night, Umbreon)",
       "msrp": 179.99,
-      "market": 309.54,
-      "market_updated_at": "2026-12-08T20:08:36.871298+00:00",
+      "market": 309.19,
+      "market_updated_at": "2026-12-08T20:22:18.161155+00:00",
       "market_url": "https://www.tcgplayer.com/product/704191",
       "retailers": {
         "target": {
@@ -487,10 +484,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 549.0,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "since": "2026-12-08T20:17:40.620645+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
