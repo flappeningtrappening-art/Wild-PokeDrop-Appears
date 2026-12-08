@@ -97,7 +97,6 @@ jobs:
           BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
           MONITOR_RUNTIME_SECONDS: "3300"
           POKEPING_BROWSER: "1"
-          BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
         run: |
           python --version
           if [ -n "$DISCORD_WEBHOOK_URL" ]; then
