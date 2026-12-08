@@ -10,7 +10,17 @@
   const markers = new Map();
 
   const map = L.map("map", { zoomControl: true }).setView(home, 10);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", {
+  /* CARTO basemap key.
+     Raster basemap tiles at basemaps.cartocdn.com have required an API key since
+     25 September 2026; without one every tile is an "API key required" watermark.
+     Free key, no account, at https://carto.com/basemaps/apikey - paste it between
+     the quotes below and nothing else changes. It is visible in the page source
+     either way, so restrict it by Referer in the CARTO dashboard (and give
+     localhost its own key) instead of treating it as a secret. */
+  const BASEMAP_KEY = "";
+  const BASEMAP_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png" + (BASEMAP_KEY ? "?key=" + encodeURIComponent(BASEMAP_KEY) : "");
+
+  L.tileLayer(BASEMAP_URL, {
     maxZoom: 19,
     subdomains: "abcd",
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
