@@ -1,5 +1,22 @@
 [
   {
+    "ts": "2026-12-08T20:46:46.159575+00:00",
+    "detected_at": "2026-12-08T20:46:46.159575+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-08T21:01:46.159575+00:00",
+    "kind": "stock",
+    "retailer": "bestbuy",
+    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Perfect Order Elite Trainer Box - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 89.39,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  },
+  {
     "ts": "2026-12-08T20:44:46.159079+00:00",
     "detected_at": "2026-12-08T20:44:46.159079+00:00",
     "posted_at": null,
