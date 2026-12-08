@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T20:57:53.428226+00:00",
+  "updated_at": "2026-12-08T21:01:38.471296+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -52,9 +52,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 99.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-          "reason": "blocked"
+          "since": "2026-12-08T20:59:27.718147+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -116,10 +117,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 118.0,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "since": "2026-12-08T20:53:28.982436+00:00"
+          "reason": "blocked"
         },
         "gamestop": {
           "state": "in_stock",
