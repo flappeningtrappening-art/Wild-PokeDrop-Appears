@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:35:16.237575+00:00",
+  "updated_at": "2026-12-09T11:37:09.401178+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -145,10 +145,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 89.21,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-          "since": "2026-12-09T11:24:17.848986+00:00"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "out",
