@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T20:56:09.000051+00:00",
+  "updated_at": "2026-12-09T21:00:17.708500+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -55,10 +55,9 @@
           "reason": "no_signal"
         },
         "gamestop": {
-          "state": "in_stock",
+          "state": "out",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/450739.html",
-          "since": "2026-12-08T19:38:01.988687+00:00"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/20037568.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -86,10 +85,9 @@
           "reason": "no_signal"
         },
         "gamestop": {
-          "state": "in_stock",
+          "state": "out",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/443858.html",
-          "since": "2026-12-09T20:01:13.044536+00:00"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/20033749.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -114,15 +112,15 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": null,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "reason": "no_signal"
+          "since": "2026-12-09T20:58:54.731647+00:00"
         },
         "gamestop": {
-          "state": "in_stock",
-          "price": 99.99,
+          "state": "unreadable",
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-pitch-black-elite-trainer-box/445744.html",
-          "since": "2026-11-23T23:57:30.222835+00:00"
+          "reason": "http_502"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -459,9 +457,9 @@
         },
         "gamestop": {
           "state": "in_stock",
-          "price": 399.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-styles-may-vary/450768.html",
-          "since": "2026-12-09T20:30:16.404894+00:00"
+          "price": 499.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-tcg-30th-celebration-bundle-with-1-ultra-premium-collection-style-may-vary-24-inch-mew-plush/453744.html",
+          "since": "2026-12-09T19:10:35.639581+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -490,9 +488,9 @@
         },
         "gamestop": {
           "state": "in_stock",
-          "price": 399.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-styles-may-vary/450768.html",
-          "since": "2026-12-09T20:30:16.404894+00:00"
+          "price": 499.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-tcg-30th-celebration-bundle-with-1-ultra-premium-collection-style-may-vary-24-inch-mew-plush/453744.html",
+          "since": "2026-12-09T19:10:35.639581+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
