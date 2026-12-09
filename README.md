@@ -81,6 +81,7 @@ Each cycle checks the seed and recently readable listings, refreshes the live-hi
 | `snapshot.yml` | manual: saves the retailer pages exactly as the runner receives them |
 | `watchdog.yml` | whenever a monitor run ends: starts a watcher if none is running or queued |
 | `bestbuy-api-check.yml` | manual: asks Best Buy's official API about every known SKU (needs the `BESTBUY_API_KEY` secret) |
+| `walmart-api-check.yml` | manual: asks Walmart's Affiliate API about every known item id (needs the `WALMART_*` secrets) |
 | `verify-deployed.yml` | after every Pages build: loads the live site in a real browser and checks it works and matches the repo (`tools/verify_deployed.py`) |
 | `reader-probe.yml` | manual: shows what the browser reader sees on Best Buy from a runner |
 | `test-alert.yml` | manual: posts clearly labelled TEST alerts and prints Discord's answer |
@@ -105,7 +106,8 @@ It does **not** hand out a plain key: you need a Walmart I/O account (`walmart.i
 
 1. Create the account and an application at walmart.io, follow `walmart.io/key-tutorial` to make the key pair, and upload the **public** key in the application's production environment. Walmart then shows a **consumer id**; note it and the **key version** (usually `1`).
 2. Add the secrets: `WALMART_CONSUMER_ID`, `WALMART_PRIVATE_KEY` (the whole private key, `BEGIN … END` lines included) and, when it is not `1`, `WALMART_KEY_VERSION`. `WALMART_PUBLISHER_ID` is optional: it is your Impact Radius id and only tags the returned links with your affiliate id.
-3. Nothing else to switch on: when both `WALMART_CONSUMER_ID` and `WALMART_PRIVATE_KEY` are present the watcher asks the API for every known item id each cycle (20 ids per request) and reads item 15718673510 and friends from it instead of loading Walmart pages and their wall. `bot/walmart_api.py` is never given a page fallback: an id the API does not know is read the old way.
+3. Run the **Walmart API check** workflow once (`walmart-api-check.yml`). It prints the signature status, the HTTP answer and what the API says about every known item id, so the keys are proved before the watcher relies on them. A wrong consumer id, key version or uploaded public key shows as HTTP 401/403; a private key that cannot be read is named as such. The private key and the signature are never printed.
+4. Nothing else to switch on: when both `WALMART_CONSUMER_ID` and `WALMART_PRIVATE_KEY` are present the watcher asks the API for every known item id each cycle (20 ids per request) and reads item 15718673510 and friends from it instead of loading Walmart pages and their wall. `bot/walmart_api.py` is never given a page fallback: an id the API does not know is read the old way.
 
 An item counts as in stock only when the API says it can be bought online **and** its stock is exactly `Available`; anything unrecognised is unknown, and unknown never alerts. The private key and the signature are never printed or put in a URL.
 

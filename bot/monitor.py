@@ -296,9 +296,23 @@ def classify_response(status, final_url, text):
 
 
 def extract_price(text):
-    """The first listed price on the page (JSON-LD offer), or None."""
-    m = PRICE_PATTERN.search(text or "")
-    return float(m.group(1)) if m else None
+    """The first listed price on the page (JSON-LD offer) that is a real price, or None.
+
+    Walmart's page carries `"price":0` in its embedded state before the real offer, so the first match is often zero. A page that only says
+    zero has told us nothing: a $0.00 price on an alert is always wrong, so a zero is skipped here and dropped again by usable_price().
+    """
+    for m in PRICE_PATTERN.finditer(text or ""):
+        value = float(m.group(1))
+        if value > 0:
+            return value
+    return None
+
+
+def usable_price(value):
+    """A price worth showing on an alert: a positive number, or None. A 0, "0.00" or $0 placeholder from any reader never reaches a card."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value) if value > 0 else None
 
 
 def msrp_for(config, url):
@@ -616,7 +630,7 @@ def main(discover=True, cycle=0):
             title = result["title"] if is_pokemon(result["title"] + " " + url) else f"{retailer.title()} Pokémon product"
             posted_at = result.get("posted_at")
             kind = None
-            price = result.get("price")
+            price = usable_price(result.get("price"))
             msrp = msrp_for(config, url)
             sku = advisor.sku_for(config, url, result.get("sku") or previous.get("sku"))   # remembered once seen: a half-loaded page must not lose it
             # When this stay in stock began: kept while it stays in stock, cleared when it is not. Older entries without the

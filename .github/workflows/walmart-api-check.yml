@@ -1,0 +1,29 @@
+name: Walmart API check
+
+# Manual: asks Walmart's Affiliate Marketing API about every item id PokePing knows, using the WALMART_* secrets, and prints the signature status,
+# the HTTP answer and each item's stock and price. Run it once after adding the secrets to prove the keys before the watcher relies on them. The
+# private key and the signature are never printed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Ask the Walmart Affiliate API
+        env:
+          WALMART_CONSUMER_ID: ${{ secrets.WALMART_CONSUMER_ID }}
+          WALMART_PRIVATE_KEY: ${{ secrets.WALMART_PRIVATE_KEY }}
+          WALMART_KEY_VERSION: ${{ secrets.WALMART_KEY_VERSION }}
+          WALMART_PUBLISHER_ID: ${{ secrets.WALMART_PUBLISHER_ID }}
+        run: python -u tools/walmart_api_check.py

@@ -162,7 +162,8 @@ class BrowserReader:
             row["walls"] = [w for w in WALLS if re.search(w, haystack, re.I)]
             row["buttons"] = [b for b in data["buttons"] if BUY.match(b["label"]) or NOT_AVAILABLE.match(b["label"])]
             price = re.search(r"\$\s?([0-9]{1,4}(?:,[0-9]{3})*\.[0-9]{2})", text)
-            row["price"] = float(price.group(1).replace(",", "")) if price else None
+            found = float(price.group(1).replace(",", "")) if price else 0.0
+            row["price"] = found if found > 0 else None   # "$0.00" is a page placeholder, never a price for an alert
         except Exception as exc:
             row["error"] = str(exc)[:200]
         finally:

@@ -964,6 +964,66 @@ def test_the_walmart_api_asks_in_batches_and_never_prints_the_key():
             os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
 
+def test_a_zero_price_on_a_plain_walmart_page_never_reaches_an_alert():
+    """Walmart's HTML carries `"price":0` in its embedded state before the real offer (the live site showed $0.00 on a card once). A $0.00 alert
+    is always wrong, so a zero is skipped by the reader and dropped by the alert builder whatever reader it came from."""
+    import tempfile
+    assert monitor.extract_price('<script>"price":0,"name":"x"</script>') is None
+    assert monitor.extract_price('<script>"price":0,"price":0.0,"price":"49.94"</script>') == 49.94, "a zero is skipped, not returned"
+    assert monitor.extract_price('"price":"0.00"') is None
+    assert monitor.usable_price(0) is None and monitor.usable_price(0.0) is None
+    assert monitor.usable_price("49.94") is None and monitor.usable_price(True) is None and monitor.usable_price(None) is None
+    assert monitor.usable_price(49.94) == 49.94 and monitor.usable_price("x") is None
+    assert walmart_api.reading(_walmart_item(1, True, "Available", price=0))["price"] is None, "an API price of 0 is a placeholder"
+    page = ('<html><title>Pokemon TCG: 30th Celebration Elite Trainer Box</title>"availability":"https://schema.org/InStock"'
+            '"price":0,"price":0.0,<button>Add to cart</button></html>')
+    config = {"retailers": ["walmart"], "keywords": [], "seed_urls": {"walmart": [WALMART_30TH]}}
+    prior = lambda: {"schema_version": 4, f"walmart::{WALMART_30TH}": {"pokemon": True, "title": "Pokemon ETB", "in_stock": False, "last_seen": "2026-12-08T00:00:00+00:00"}}
+    with tempfile.TemporaryDirectory() as d:
+        _, sent = _run_main(Path(d), config, prior(), {"walmart.com": lambda u: _Resp(200, u, page)}, cycle=0)
+    cards = [c for c in sent if isinstance(c, dict)]
+    assert len(cards) == 1, sent
+    assert cards[0]["price"] is None and cards[0]["verdict"]["label"] == "PRICE UNKNOWN", cards[0]
+    embed = notify.stock_embed(cards[0])
+    assert "$0.00" not in json.dumps(embed), "a $0.00 price must never reach a card"
+    assert {f["name"]: f["value"] for f in embed["embeds"][0]["fields"]}["Price"] == "\u2014", "no price is shown as a dash"
+    # A real price that follows the zero is still used: the guard drops placeholders only.
+    priced = page.replace('"price":0.0', '"price":0.0,"price":"49.94"')
+    with tempfile.TemporaryDirectory() as d:
+        _, sent = _run_main(Path(d), config, prior(), {"walmart.com": lambda u: _Resp(200, u, priced)}, cycle=0)
+    cards = [c for c in sent if isinstance(c, dict)]
+    assert len(cards) == 1 and cards[0]["price"] == 49.94, cards
+    assert "$49.94" in json.dumps(notify.stock_embed(cards[0]))
+
+
+def test_the_walmart_key_reaches_the_watcher_and_its_check_workflow():
+    """The Affiliate API can only be proved once the secrets exist, so there is a manual check workflow like Best Buy's: one run prints the
+    signature status, the HTTP answer and each known item's stock and price, and says plainly what is wrong when it cannot."""
+    import subprocess
+    names = ("WALMART_CONSUMER_ID", "WALMART_PRIVATE_KEY", "WALMART_KEY_VERSION", "WALMART_PUBLISHER_ID")
+    workflow = (ROOT / ".github" / "workflows" / "monitor.yml").read_text(encoding="utf-8")
+    watcher = workflow[workflow.index("Watch stock for about 55 minutes"):]
+    for name in names:
+        assert f"{name}: ${{{{ secrets.{name} }}}}" in watcher, f"the watcher job gets {name}"
+    check = (ROOT / ".github" / "workflows" / "walmart-api-check.yml").read_text(encoding="utf-8")
+    assert "workflow_dispatch" in check and "tools/walmart_api_check.py" in check
+    for name in names:
+        assert f"{name}: ${{{{ secrets.{name} }}}}" in check, f"the check workflow gets {name}"
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "walmart-api-check.yml" in readme and "Walmart API check" in readme, "the workflow is in the README table and the steps"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("WALMART_")}
+    run = subprocess.run([sys.executable, "-B", "tools/walmart_api_check.py"], cwd=ROOT, capture_output=True, text=True, timeout=120, env=env)
+    assert run.returncode == 1, "no secrets: the check fails loudly"
+    assert "WALMART_CONSUMER_ID" in run.stdout and "WALMART_PRIVATE_KEY" in run.stdout and "PRIVATE KEY\n" not in run.stdout
+    sys.path.insert(0, str(ROOT / "tools"))
+    import walmart_api_check
+    config = {"seed_urls": {"walmart": [WALMART_30TH, "https://www.walmart.com/ip/15718673510"]}}
+    state = {f"walmart::{WALMART_30TH}": {"in_stock": True}, "walmart::https://www.walmart.com/ip/a-slug-with-no-id": {},
+             "target::https://www.target.com/p/-/A-1": {}}
+    assert walmart_api_check.known_ids(config, state) == ["15718673510", "20640569221"], "seeds plus tracked listings, once each"
+    assert walmart_api_check.known_ids({"seed_urls": {}}, {}) == []
+
+
 def test_the_watcher_reads_walmart_from_its_api_when_it_is_set_up():
     """With the Walmart secrets set, an item id is answered by the API: no browser, no bot wall, no page request. Without them nothing changes."""
     import tempfile
@@ -3068,6 +3128,8 @@ if __name__ == "__main__":
     test_the_walmart_api_signature_is_the_one_walmart_documents()
     test_the_walmart_api_status_rules_are_strict()
     test_the_walmart_api_asks_in_batches_and_never_prints_the_key()
+    test_a_zero_price_on_a_plain_walmart_page_never_reaches_an_alert()
+    test_the_walmart_key_reaches_the_watcher_and_its_check_workflow()
     test_the_watcher_reads_walmart_from_its_api_when_it_is_set_up()
     test_a_marketplace_reseller_is_not_the_store_restocking()
     test_a_reseller_listing_never_alerts_and_clears_a_stale_in_stock_state()

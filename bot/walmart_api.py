@@ -77,14 +77,18 @@ def reading(item):
     else:
         stock, reason, signal = None, "no_signal", None
     price = item.get("salePrice")
+    real_price = isinstance(price, (int, float)) and not isinstance(price, bool) and price > 0   # a 0 is a placeholder, never a price
     return {"stock": stock, "title": item.get("name") or "", "posted_at": None, "http_status": 200, "reason": reason, "signal": signal,
-            "price": price if isinstance(price, (int, float)) else None, "sku": None,
+            "price": float(price) if real_price else None, "sku": None,
             "seller": item.get("sellerInfo") if item.get("marketplace") else None,
             "add_url": item.get("addToCartUrl") or item.get("productUrl"), "item_id": str(item.get("itemId") or "") or None}
 
 
-def fetch(ids, http, timeout=8, auth=None):
-    """{item id: reading} for the given ids (20 per request), or {} when the API cannot be used (no key, bad status, bad JSON)."""
+def fetch(ids, http, timeout=8, auth=None, statuses=None):
+    """{item id: reading} for the given ids (20 per request), or {} when the API cannot be used (no key, bad status, bad JSON).
+
+    `statuses` is an optional list that each HTTP status is appended to, so the API-check tool can print what Walmart answered.
+    """
     auth = auth if auth is not None else credentials()
     wanted = sorted({str(i) for i in ids if ITEM_ID.fullmatch(str(i))})
     if not auth or not wanted:
@@ -102,6 +106,8 @@ def fetch(ids, http, timeout=8, auth=None):
         except Exception as exc:  # noqa: BLE001 - requests puts the URL in its message; only the type is ever printed
             print(f"  Walmart API unavailable ({type(exc).__name__}); falling back to the pages")
             return found
+        if statuses is not None:
+            statuses.append(response.status_code)
         if response.status_code != 200:
             print(f"  Walmart API answered HTTP {response.status_code}; falling back to the pages")
             return found
