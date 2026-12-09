@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T19:59:10.195516+00:00",
+  "updated_at": "2026-12-09T20:01:23.319513+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -90,7 +90,7 @@
           "state": "in_stock",
           "price": 99.99,
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/443858.html",
-          "since": "2026-12-08T20:19:42.076289+00:00"
+          "since": "2026-12-09T20:01:13.044536+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -238,7 +238,7 @@
           "state": "in_stock",
           "price": 89.99,
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-flowing-fists-elite-trainer-box/454725.html",
-          "since": "2026-12-08T19:38:01.988687+00:00"
+          "since": "2026-12-09T20:01:13.044536+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
