@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T00:55:05.712414+00:00",
+  "updated_at": "2026-12-09T00:59:26.821857+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -20,9 +20,10 @@
           "reason": "blocked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 144.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "blocked"
+          "since": "2026-12-09T00:57:00.603350+00:00"
         },
         "gamestop": {
           "state": "out",
@@ -50,9 +51,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 104.99,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-          "reason": "no_signal"
+          "since": "2026-12-09T00:57:00.603350+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -112,12 +114,15 @@
           "url": "https://www.target.com/p/-/A-1011483406"
         },
         "walmart": {
-          "state": "not_tracked"
+          "state": "out",
+          "price": 78.86,
+          "url": "https://www.walmart.com/ip/20161351456"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 118.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "reason": "blocked"
+          "since": "2026-12-09T00:57:00.603350+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -146,9 +151,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 89.33,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-          "reason": "no_signal"
+          "since": "2026-12-09T00:57:00.603350+00:00"
         },
         "gamestop": {
           "state": "out",
