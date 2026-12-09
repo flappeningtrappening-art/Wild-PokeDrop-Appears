@@ -15,39 +15,5 @@
     "msrp": 49.99,
     "signal": "browser",
     "stores": []
-  },
-  {
-    "ts": "2026-12-09T17:41:08.369157+00:00",
-    "detected_at": "2026-12-09T17:41:08.369157+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T17:56:08.369157+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Perfect Order Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": null,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
-    "ts": "2026-12-09T17:41:08.369157+00:00",
-    "detected_at": "2026-12-09T17:41:08.369157+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T17:56:08.369157+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Pitch Black Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": null,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
   }
 ]
