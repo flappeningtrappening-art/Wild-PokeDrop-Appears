@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-09T21:24:49.681462+00:00",
+    "detected_at": "2026-12-09T21:24:49.681462+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-09T21:39:49.681462+00:00",
+    "kind": "stock",
+    "retailer": "walmart",
+    "title": "Pokemon TCG: 30th Celebration Elite Trainer Box - Walmart.com",
+    "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 112.95,
+    "msrp": 49.99,
+    "signal": "structured",
+    "stores": []
+  }
+]
