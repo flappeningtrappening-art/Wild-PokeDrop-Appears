@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T21:00:24.217087+00:00",
+  "updated_at": "2026-12-09T21:01:31.899618+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -55,9 +55,10 @@
           "reason": "no_signal"
         },
         "gamestop": {
-          "state": "out",
+          "state": "in_stock",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/20037568.html"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/450739.html",
+          "since": "2026-12-09T21:00:50.352659+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -85,9 +86,10 @@
           "reason": "no_signal"
         },
         "gamestop": {
-          "state": "out",
+          "state": "in_stock",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/20033749.html"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/443858.html",
+          "since": "2026-12-09T21:00:50.352659+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -113,14 +115,15 @@
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": null,
+          "price": 118.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
           "since": "2026-12-09T20:58:54.731647+00:00"
         },
         "gamestop": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 99.99,
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-pitch-black-elite-trainer-box/445744.html",
-          "reason": "http_502"
+          "since": "2026-12-09T21:00:50.352659+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
