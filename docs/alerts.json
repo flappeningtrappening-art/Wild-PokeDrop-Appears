@@ -1,22 +1,5 @@
 [
   {
-    "ts": "2026-12-09T01:45:27.905801+00:00",
-    "detected_at": "2026-12-09T01:45:27.905801+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T02:00:27.905801+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Ultra Premium Collection Day Or Night (1 Ultra Premium Collection per Order) Styles May Vary - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 469.95,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
     "ts": "2026-12-09T01:41:45.916529+00:00",
     "detected_at": "2026-12-09T01:41:45.916529+00:00",
     "posted_at": null,
@@ -30,23 +13,6 @@
     "online": true,
     "price": 104.99,
     "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
-    "ts": "2026-12-09T01:37:18.180615+00:00",
-    "detected_at": "2026-12-09T01:37:18.180615+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T01:52:18.180615+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 144.95,
-    "msrp": 49.99,
     "signal": "browser",
     "stores": []
   }
