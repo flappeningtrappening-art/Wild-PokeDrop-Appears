@@ -1,5 +1,22 @@
 [
   {
+    "ts": "2026-12-09T12:33:31.643094+00:00",
+    "detected_at": "2026-12-09T12:33:31.643094+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-09T12:48:31.643094+00:00",
+    "kind": "stock",
+    "retailer": "bestbuy",
+    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Ultra Premium Collection Day Or Night (1 Ultra Premium Collection per Order) Styles May Vary - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 469.95,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  },
+  {
     "ts": "2026-12-09T12:27:32.078207+00:00",
     "detected_at": "2026-12-09T12:27:32.078207+00:00",
     "posted_at": null,
