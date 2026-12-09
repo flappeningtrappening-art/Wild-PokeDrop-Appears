@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T18:34:46.526507+00:00",
+  "updated_at": "2026-12-09T18:36:18.873904+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -117,9 +117,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 118.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "reason": "no_signal"
+          "since": "2026-12-09T18:35:19.010385+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -148,9 +149,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 89.09,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
-          "reason": "no_signal"
+          "since": "2026-12-09T18:35:19.010385+00:00"
         },
         "gamestop": {
           "state": "out",
