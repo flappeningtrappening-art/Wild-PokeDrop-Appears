@@ -1,27 +1,27 @@
 {
   "target": {
-    "checked": 2,
-    "readable": 2,
+    "checked": 0,
+    "readable": 0,
     "blocked": 0,
     "errors": 0,
-    "last_run": "2026-12-09T19:50:22.943233+00:00",
+    "last_run": "2026-12-09T19:53:36.226909+00:00",
     "last_readable_at": "2026-12-09T19:50:22.943233+00:00"
   },
   "walmart": {
-    "checked": 2,
+    "checked": 0,
     "readable": 0,
-    "blocked": 2,
+    "blocked": 0,
     "errors": 0,
-    "last_run": "2026-12-09T19:50:22.943233+00:00",
+    "last_run": "2026-12-09T19:53:36.226909+00:00",
     "last_readable_at": "2026-12-09T17:13:42.253800+00:00",
     "blind_since": "2026-12-09T17:14:42.254144+00:00"
   },
   "bestbuy": {
-    "checked": 6,
-    "readable": 3,
-    "blocked": 3,
+    "checked": 0,
+    "readable": 0,
+    "blocked": 0,
     "errors": 0,
-    "last_run": "2026-12-09T19:50:22.943233+00:00",
+    "last_run": "2026-12-09T19:53:36.226909+00:00",
     "last_readable_at": "2026-12-09T19:50:22.943233+00:00"
   },
   "gamestop": {
@@ -29,7 +29,7 @@
     "readable": 10,
     "blocked": 0,
     "errors": 0,
-    "last_run": "2026-12-09T19:50:22.943233+00:00",
-    "last_readable_at": "2026-12-09T19:50:22.943233+00:00"
+    "last_run": "2026-12-09T19:53:36.226909+00:00",
+    "last_readable_at": "2026-12-09T19:53:36.226909+00:00"
   }
 }
