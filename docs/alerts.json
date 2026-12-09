@@ -1,22 +1,5 @@
 [
   {
-    "ts": "2026-12-09T18:54:10.035094+00:00",
-    "detected_at": "2026-12-09T18:54:10.035094+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T19:09:10.035094+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Pitch Black Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 118.0,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
     "ts": "2026-12-09T18:52:09.175803+00:00",
     "detected_at": "2026-12-09T18:52:09.175803+00:00",
     "posted_at": null,
