@@ -1,22 +1,5 @@
 [
   {
-    "ts": "2026-12-09T20:01:43.044630+00:00",
-    "detected_at": "2026-12-09T20:01:43.044630+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T20:16:43.044630+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Chaos Rising Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 95.0,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
     "ts": "2026-12-09T20:01:13.044536+00:00",
     "detected_at": "2026-12-09T20:01:13.044536+00:00",
     "posted_at": null,
@@ -48,23 +31,6 @@
     "price": 89.99,
     "msrp": null,
     "signal": "page",
-    "stores": []
-  },
-  {
-    "ts": "2026-12-09T19:58:22.982185+00:00",
-    "detected_at": "2026-12-09T19:58:22.982185+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T20:13:22.982185+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Ultra Premium Collection Day Or Night (1 Ultra Premium Collection per Order) Styles May Vary - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": null,
-    "msrp": null,
-    "signal": "browser",
     "stores": []
   }
 ]
