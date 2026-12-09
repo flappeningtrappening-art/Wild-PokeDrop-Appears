@@ -1,5 +1,39 @@
 [
   {
+    "ts": "2026-12-09T20:42:04.347679+00:00",
+    "detected_at": "2026-12-09T20:42:04.347679+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-09T20:57:04.347679+00:00",
+    "kind": "stock",
+    "retailer": "bestbuy",
+    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Perfect Order Elite Trainer Box - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": null,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  },
+  {
+    "ts": "2026-12-09T20:42:04.347679+00:00",
+    "detected_at": "2026-12-09T20:42:04.347679+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-09T20:57:04.347679+00:00",
+    "kind": "stock",
+    "retailer": "bestbuy",
+    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Pitch Black Elite Trainer Box - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 118.0,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  },
+  {
     "ts": "2026-12-09T20:34:53.404899+00:00",
     "detected_at": "2026-12-09T20:34:53.404899+00:00",
     "posted_at": null,
@@ -31,23 +65,6 @@
     "price": 399.99,
     "msrp": null,
     "signal": "page",
-    "stores": []
-  },
-  {
-    "ts": "2026-12-09T20:27:51.925303+00:00",
-    "detected_at": "2026-12-09T20:27:51.925303+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T20:42:51.925303+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Ultra Premium Collection Day Or Night (1 Ultra Premium Collection per Order) Styles May Vary - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": null,
-    "msrp": null,
-    "signal": "browser",
     "stores": []
   }
 ]
