@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T03:54:31.292999+00:00",
+  "updated_at": "2026-12-09T04:00:14.836086+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -53,7 +53,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-          "reason": "no_signal"
+          "reason": "blocked"
         },
         "gamestop": {
           "state": "in_stock",
