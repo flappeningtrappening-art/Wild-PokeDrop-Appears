@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T19:06:59.558407+00:00",
+  "updated_at": "2026-12-09T19:08:01.702556+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -83,7 +83,7 @@
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": 95.0,
+          "price": null,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
           "since": "2026-12-09T18:03:35.806654+00:00"
         },
