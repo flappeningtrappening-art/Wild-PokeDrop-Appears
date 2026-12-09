@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:14:11.806145+00:00",
+  "updated_at": "2026-12-09T11:15:38.657434+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -21,7 +21,7 @@
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": null,
+          "price": 149.99,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
           "since": "2026-12-09T11:11:42.195412+00:00"
         },
@@ -83,7 +83,7 @@
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": null,
+          "price": 95.0,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
           "since": "2026-12-09T11:11:42.195412+00:00"
         },
@@ -458,7 +458,7 @@
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": null,
+          "price": 469.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
           "since": "2026-12-09T10:46:14.140700+00:00"
         },
@@ -490,7 +490,7 @@
         },
         "bestbuy": {
           "state": "in_stock",
-          "price": null,
+          "price": 469.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
           "since": "2026-12-09T10:46:14.140700+00:00"
         },
