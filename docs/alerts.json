@@ -1,17 +1,17 @@
 [
   {
-    "ts": "2026-12-09T00:07:13.894671+00:00",
-    "detected_at": "2026-12-09T00:07:13.894671+00:00",
+    "ts": "2026-12-09T00:11:00.357724+00:00",
+    "detected_at": "2026-12-09T00:11:00.357724+00:00",
     "posted_at": null,
-    "expires_at": "2026-12-09T00:22:13.894671+00:00",
+    "expires_at": "2026-12-09T00:26:00.357724+00:00",
     "kind": "stock",
     "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Perfect Order Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
+    "title": "Pok\u00e9mon Trading Card Game: 30th Celebration Ultra Premium Collection Day Or Night (1 Ultra Premium Collection per Order) Styles May Vary - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
     "verified": true,
     "stock": true,
     "online": true,
-    "price": 89.33,
+    "price": 469.95,
     "msrp": null,
     "signal": "browser",
     "stores": []
