@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T06:25:41.524259+00:00",
+  "updated_at": "2026-12-09T06:27:48.986901+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -454,9 +454,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 469.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "no_signal"
+          "since": "2026-12-09T06:27:13.993325+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -485,9 +486,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 469.95,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "no_signal"
+          "since": "2026-12-09T06:27:13.993325+00:00"
         },
         "gamestop": {
           "state": "in_stock",
