@@ -17,23 +17,6 @@
     "stores": []
   },
   {
-    "ts": "2026-12-09T21:05:06.313219+00:00",
-    "detected_at": "2026-12-09T21:05:06.313219+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T21:20:06.313219+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Delta Reign Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-delta-reign-elite-trainer-box/JJG2TL8QGY",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 99.95,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
     "ts": "2026-12-09T21:00:50.352659+00:00",
     "detected_at": "2026-12-09T21:00:50.352659+00:00",
     "posted_at": null,
