@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T00:34:26.583844+00:00",
+  "updated_at": "2026-12-09T00:37:08.111952+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -114,10 +114,9 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 118.0,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "since": "2026-12-09T00:23:51.099457+00:00"
+          "reason": "blocked"
         },
         "gamestop": {
           "state": "in_stock",
