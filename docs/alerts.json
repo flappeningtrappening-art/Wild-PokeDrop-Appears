@@ -1,5 +1,22 @@
 [
   {
+    "ts": "2026-12-09T20:15:55.010532+00:00",
+    "detected_at": "2026-12-09T20:15:55.010532+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-09T20:30:55.010532+00:00",
+    "kind": "stock",
+    "retailer": "bestbuy",
+    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Perfect Order Elite Trainer Box - Best Buy",
+    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-perfect-order-elite-trainer-box/JJG2TL3W86",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": null,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  },
+  {
     "ts": "2026-12-09T20:14:44.727573+00:00",
     "detected_at": "2026-12-09T20:14:44.727573+00:00",
     "posted_at": null,
@@ -48,40 +65,6 @@
     "price": null,
     "msrp": null,
     "signal": "browser",
-    "stores": []
-  },
-  {
-    "ts": "2026-12-09T20:01:13.044536+00:00",
-    "detected_at": "2026-12-09T20:01:13.044536+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T20:16:13.044536+00:00",
-    "kind": "stock",
-    "retailer": "gamestop",
-    "title": "Pokemon Trading Card Game: Chaos Rising Elite Trainer Box | GameStop",
-    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/443858.html",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 99.99,
-    "msrp": null,
-    "signal": "page",
-    "stores": []
-  },
-  {
-    "ts": "2026-12-09T20:01:13.044536+00:00",
-    "detected_at": "2026-12-09T20:01:13.044536+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T20:16:13.044536+00:00",
-    "kind": "stock",
-    "retailer": "gamestop",
-    "title": "Pokemon Trading Card Game: Mega Evolution Flowing Fists Elite Trainer Box | GameStop",
-    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-flowing-fists-elite-trainer-box/454725.html",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 89.99,
-    "msrp": null,
-    "signal": "page",
     "stores": []
   }
 ]
