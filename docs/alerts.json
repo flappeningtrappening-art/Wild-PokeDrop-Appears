@@ -1,22 +1,5 @@
 [
   {
-    "ts": "2026-12-09T08:39:47.411110+00:00",
-    "detected_at": "2026-12-09T08:39:47.411110+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-09T08:54:47.411110+00:00",
-    "kind": "stock",
-    "retailer": "bestbuy",
-    "title": "Pok\u00e9mon Trading Card Game: Mega Evolution Chaos Rising Elite Trainer Box - Best Buy",
-    "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 95.0,
-    "msrp": null,
-    "signal": "browser",
-    "stores": []
-  },
-  {
     "ts": "2026-12-09T08:35:44.184244+00:00",
     "detected_at": "2026-12-09T08:35:44.184244+00:00",
     "posted_at": null,
@@ -28,7 +11,7 @@
     "verified": true,
     "stock": true,
     "online": true,
-    "price": null,
+    "price": 144.98,
     "msrp": 49.99,
     "signal": "browser",
     "stores": []
