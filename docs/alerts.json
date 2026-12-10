@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-10T18:17:01.751586+00:00",
+    "detected_at": "2026-12-10T18:17:01.751586+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-10T18:32:01.751586+00:00",
+    "kind": "stock",
+    "retailer": "gamestop",
+    "title": "Pok\u00e9mon TCG: 30th Celebration Bundle with 1 Ultra Premium Collection (Style May Vary) + 24-Inch Mew Plush | GameStop",
+    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-tcg-30th-celebration-bundle-with-1-ultra-premium-collection-style-may-vary-24-inch-mew-plush/453744.html",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 499.99,
+    "msrp": null,
+    "signal": "page",
+    "stores": []
+  }
+]
