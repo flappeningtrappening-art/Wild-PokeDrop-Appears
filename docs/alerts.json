@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-10T15:47:43.090842+00:00",
+    "detected_at": "2026-12-10T15:47:43.090842+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-10T16:02:43.090842+00:00",
+    "kind": "stock",
+    "retailer": "gamestop",
+    "title": "Pokemon Trading Card Game: Chaos Rising Elite Trainer Box | GameStop",
+    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/443858.html",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 99.99,
+    "msrp": null,
+    "signal": "page",
+    "stores": []
+  }
+]
