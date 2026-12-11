@@ -1,7 +1,7 @@
 {
   "source": "TCGplayer marketplace search (market price by product id)",
   "updated_at": "2026-12-11T06:45:08.874328+00:00",
-  "status": "live",
+  "status": "stale",
   "note": "This guide intentionally tracks the full announced 30th Celebration product lineup and major variants instead of only the top products. Secondary-market prices are presale/low-liquidity snapshots and can move sharply around release. Use target_buy as the decision price; MSRP is the strongest buy signal.",
   "products": [
     {
@@ -526,11 +526,12 @@
     "hit_values": "Presale observations are explicitly labeled when sales volume is too low to establish a reliable market value.",
     "coverage": "21 tracked product variants across the full announced 30th Celebration lineup; Mini Tins are one family with ten designs."
   },
-  "checked_at": "2026-12-11T06:45:08.874328+00:00",
+  "checked_at": "2026-12-11T07:09:13.501920+00:00",
   "refresh": {
     "updated": 21,
     "flagged": [],
     "missing": [],
     "total": 21
-  }
+  },
+  "last_error": "ReadTimeout: HTTPSConnectionPool(host='mp-search-api.tcgplayer.com', port=443): Read timed out. (read timeout=25)"
 }
