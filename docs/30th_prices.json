@@ -1,7 +1,7 @@
 {
   "source": "TCGplayer marketplace search (market price by product id)",
-  "updated_at": "2026-12-11T06:45:08.874328+00:00",
-  "status": "stale",
+  "updated_at": "2026-12-11T07:16:31.260876+00:00",
+  "status": "live",
   "note": "This guide intentionally tracks the full announced 30th Celebration product lineup and major variants instead of only the top products. Secondary-market prices are presale/low-liquidity snapshots and can move sharply around release. Use target_buy as the decision price; MSRP is the strongest buy signal.",
   "products": [
     {
@@ -12,7 +12,7 @@
       "variant": "Night / Umbreon ex",
       "release": "2026-11-06",
       "msrp": 179.99,
-      "market": 310.86,
+      "market": 311.1,
       "target_buy": "$180–$225",
       "max_buy": 250,
       "packs": "29 + 1 Classic",
@@ -20,10 +20,10 @@
       "verdict": "BUY ≤ $225; wait above $250",
       "score": 9.8,
       "why": "Best sealed centerpiece and includes the guaranteed Classic Collection pack.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
-      "listings": 197,
-      "low": 285.08
+      "listings": 195,
+      "low": 16.0
     },
     {
       "rank": 2,
@@ -33,7 +33,7 @@
       "variant": "Day / Espeon ex",
       "release": "2026-11-06",
       "msrp": 179.99,
-      "market": 289.46,
+      "market": 289.34,
       "target_buy": "$180–$225",
       "max_buy": 250,
       "packs": "29 + 1 Classic",
@@ -41,10 +41,10 @@
       "verdict": "BUY ≤ $225; wait above $250",
       "score": 9.7,
       "why": "Flagship anniversary product with strong sealed upside and guaranteed Classic Collection content.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
-      "listings": 220,
-      "low": 269.36
+      "listings": 221,
+      "low": 17.96
     },
     {
       "rank": 3,
@@ -54,7 +54,7 @@
       "variant": "Pokémon Center exclusive",
       "release": "2026-09-16",
       "msrp": 59.99,
-      "market": 265.07,
+      "market": 265.15,
       "target_buy": "$60–$100",
       "max_buy": 150,
       "packs": "11",
@@ -62,9 +62,9 @@
       "verdict": "BUY at MSRP; strong buy ≤ $100",
       "score": 9.6,
       "why": "The stamped promo and extra packs make this the premium ETB to hold sealed.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
-      "listings": 140,
+      "listings": 139,
       "low": 132.0
     },
     {
@@ -75,7 +75,7 @@
       "variant": "Regular",
       "release": "2026-09-16",
       "msrp": 49.99,
-      "market": 124.75,
+      "market": 124.49,
       "target_buy": "$50–$65",
       "max_buy": 75,
       "packs": "9",
@@ -83,9 +83,9 @@
       "verdict": "BUY ≤ $65; pass above $75",
       "score": 9.3,
       "why": "Best launch-day balance of sealed collectability, promo value and opening volume.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
-      "listings": 442,
+      "listings": 443,
       "low": 60.1
     },
     {
@@ -104,10 +104,10 @@
       "verdict": "BUY ≤ $50; pass above $60",
       "score": 9.1,
       "why": "Eight packs plus a dedicated display collectible at a low retail price.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 133,
-      "low": 3.19
+      "low": 30.0
     },
     {
       "rank": 6,
@@ -117,7 +117,7 @@
       "variant": "6-pack",
       "release": "2026-10-02",
       "msrp": 26.94,
-      "market": 63.78,
+      "market": 64.02,
       "target_buy": "$27–$35",
       "max_buy": 40,
       "packs": "6",
@@ -125,10 +125,10 @@
       "verdict": "BEST pure pack-value buy at retail",
       "score": 9.0,
       "why": "Lowest MSRP per 30th Celebration booster in the lineup.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
-      "listings": 320,
-      "low": 59.99
+      "listings": 319,
+      "low": 58.99
     },
     {
       "rank": 7,
@@ -146,10 +146,10 @@
       "verdict": "BUY at retail; strong collector pickup",
       "score": 8.8,
       "why": "Three promos plus a large anniversary poster for $14.99 MSRP.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 280,
-      "low": 14.0
+      "low": 3.0
     },
     {
       "rank": 8,
@@ -159,7 +159,7 @@
       "variant": "9-pocket binder",
       "release": "2026-10-02",
       "msrp": 31.99,
-      "market": 47.95,
+      "market": 47.92,
       "target_buy": "$32–$40",
       "max_buy": 45,
       "packs": "5",
@@ -167,7 +167,7 @@
       "verdict": "BUY ≤ $40",
       "score": 8.7,
       "why": "Useful long-term storage plus five packs; better for collectors than pure ripping.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 174,
       "low": 40.0
@@ -180,7 +180,7 @@
       "variant": "Mew",
       "release": "2026-11-06",
       "msrp": 29.99,
-      "market": 51.52,
+      "market": 51.02,
       "target_buy": "$30–$40",
       "max_buy": 45,
       "packs": "5",
@@ -188,7 +188,7 @@
       "verdict": "BUY at retail; collector favorite",
       "score": 8.6,
       "why": "Strong Mew collectible with five packs and two foil promo sizes.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 138,
       "low": 18.99
@@ -201,7 +201,7 @@
       "variant": "Mewtwo",
       "release": "2026-11-06",
       "msrp": 29.99,
-      "market": 54.82,
+      "market": 54.93,
       "target_buy": "$30–$40",
       "max_buy": 45,
       "packs": "5",
@@ -209,10 +209,10 @@
       "verdict": "BUY at retail; collector pickup",
       "score": 8.4,
       "why": "Same five-pack format with a Mewtwo figure and promo pair.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 138,
-      "low": 30.0
+      "low": 14.95
     },
     {
       "rank": 11,
@@ -230,7 +230,7 @@
       "verdict": "BUY ≤ $30",
       "score": 8.3,
       "why": "Good low-cost entry with a desirable Pokémon ex promo.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 133,
       "low": 13.0
@@ -243,7 +243,7 @@
       "variant": "Sylveon ex",
       "release": "2026-09-16",
       "msrp": 21.99,
-      "market": 45.04,
+      "market": 45.0,
       "target_buy": "$22–$30",
       "max_buy": 35,
       "packs": "4",
@@ -251,10 +251,10 @@
       "verdict": "BUY ≤ $30; do not chase presale premium",
       "score": 8.2,
       "why": "Strong character appeal, but the current premium is too inflated for opening.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 142,
-      "low": 37.0
+      "low": 13.0
     },
     {
       "rank": 13,
@@ -272,7 +272,7 @@
       "verdict": "BUY at retail; collect the designs you like",
       "score": 8.1,
       "why": "Two packs per tin plus a 10-design display concept; do not pay a large secondary premium.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 474,
       "low": 3.99
@@ -293,10 +293,10 @@
       "verdict": "BUY at retail; pass above $25",
       "score": 8.0,
       "why": "Three packs plus a version-specific promo and sticker sheet.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 70,
-      "low": 28.98
+      "low": 1.5
     },
     {
       "rank": 15,
@@ -314,10 +314,10 @@
       "verdict": "BUY at retail; pass above $25",
       "score": 7.9,
       "why": "Same strong pack ratio as Lucario; buy at MSRP rather than chasing presale prices.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 72,
-      "low": 1.5
+      "low": 23.0
     },
     {
       "rank": 16,
@@ -335,10 +335,10 @@
       "verdict": "BUY at retail; easy rip",
       "score": 7.8,
       "why": "Cheap entry product with two packs and Eevee/coin extras.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 184,
-      "low": 7.0
+      "low": 0.25
     },
     {
       "rank": 17,
@@ -356,7 +356,7 @@
       "verdict": "BUY at retail; avoid secondary premium",
       "score": 7.7,
       "why": "Good retail rip, but the current secondary price is far above MSRP.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 1,
       "low": 35.0
@@ -369,7 +369,7 @@
       "variant": "Espeon ex / Victini",
       "release": "2026-10-30",
       "msrp": 19.99,
-      "market": 23.53,
+      "market": 23.44,
       "target_buy": "$20–$25",
       "max_buy": 30,
       "packs": "0",
@@ -377,7 +377,7 @@
       "verdict": "BUY for play/collection at retail",
       "score": 7.2,
       "why": "Not a ripping product; value comes from the ready-to-play all-foil deck and exclusive cards.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 126,
       "low": 17.0
@@ -398,7 +398,7 @@
       "verdict": "BUY for play/collection at retail",
       "score": 7.1,
       "why": "Same player-focused format; do not evaluate it by pack value.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 111,
       "low": 14.99
@@ -419,7 +419,7 @@
       "verdict": "BUY at retail; wait on secondary",
       "score": 7.0,
       "why": "Four packs and a promo; same promo family as the ex Box, so retail is the play.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 58,
       "low": 12.0
@@ -440,7 +440,7 @@
       "verdict": "BUY at retail; wait on secondary",
       "score": 7.0,
       "why": "Four packs and a promo; best purchased at MSRP rather than presale prices.",
-      "market_updated_at": "2026-12-11T06:45:08.874328+00:00",
+      "market_updated_at": "2026-12-11T07:16:31.260876+00:00",
       "market_source": "tcgplayer",
       "listings": 47,
       "low": 14.97
@@ -460,10 +460,10 @@
       "rank": 2,
       "name": "Mew - B/RGB",
       "rarity": "RGB Rare",
-      "tcg_value": "$3,920.10 market",
-      "market": 3920.1,
-      "listings": 24,
-      "note": "24 listings on TCGplayer"
+      "tcg_value": "$3,871.73 market",
+      "market": 3871.73,
+      "listings": 23,
+      "note": "23 listings on TCGplayer"
     },
     {
       "rank": 3,
@@ -478,28 +478,28 @@
       "rank": 4,
       "name": "Mew ex - 152/128",
       "rarity": "Special Illustration Rare",
-      "tcg_value": "$66.42 market",
-      "market": 66.42,
-      "listings": 211,
-      "note": "211 listings on TCGplayer"
+      "tcg_value": "$66.43 market",
+      "market": 66.43,
+      "listings": 212,
+      "note": "212 listings on TCGplayer"
     },
     {
       "rank": 5,
       "name": "Gengar ex - 154/128",
       "rarity": "Special Illustration Rare",
-      "tcg_value": "$49.50 market",
-      "market": 49.5,
-      "listings": 242,
-      "note": "242 listings on TCGplayer"
+      "tcg_value": "$49.47 market",
+      "market": 49.47,
+      "listings": 241,
+      "note": "241 listings on TCGplayer"
     },
     {
       "rank": 6,
       "name": "Pikachu ex - 150/128",
       "rarity": "Special Illustration Rare",
-      "tcg_value": "$38.52 market",
-      "market": 38.52,
-      "listings": 200,
-      "note": "200 listings on TCGplayer"
+      "tcg_value": "$38.61 market",
+      "market": 38.61,
+      "listings": 201,
+      "note": "201 listings on TCGplayer"
     },
     {
       "rank": 7,
@@ -526,12 +526,11 @@
     "hit_values": "Presale observations are explicitly labeled when sales volume is too low to establish a reliable market value.",
     "coverage": "21 tracked product variants across the full announced 30th Celebration lineup; Mini Tins are one family with ten designs."
   },
-  "checked_at": "2026-12-11T07:09:13.501920+00:00",
+  "checked_at": "2026-12-11T07:16:31.260876+00:00",
   "refresh": {
     "updated": 21,
     "flagged": [],
     "missing": [],
     "total": 21
-  },
-  "last_error": "ReadTimeout: HTTPSConnectionPool(host='mp-search-api.tcgplayer.com', port=443): Read timed out. (read timeout=25)"
+  }
 }
