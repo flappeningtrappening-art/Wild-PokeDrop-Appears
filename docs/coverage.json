@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T11:56:00.818234+00:00",
+  "updated_at": "2026-12-11T11:59:07.986783+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -111,7 +111,10 @@
           "url": "https://www.target.com/p/-/A-1011483406"
         },
         "walmart": {
-          "state": "not_tracked"
+          "state": "in_stock",
+          "price": null,
+          "url": "https://www.walmart.com/ip/20161351456",
+          "since": "2026-12-11T11:56:58.892761+00:00"
         },
         "bestbuy": {
           "state": "unreadable",
