@@ -11,9 +11,9 @@
     "verified": true,
     "stock": true,
     "online": true,
-    "price": null,
+    "price": 53.99,
     "msrp": 49.99,
-    "signal": "browser",
+    "signal": "text",
     "stores": []
   }
 ]
