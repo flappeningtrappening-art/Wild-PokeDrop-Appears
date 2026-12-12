@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T07:54:32.983881+00:00",
+  "updated_at": "2026-12-12T08:02:00.097450+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -16,7 +16,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 115.37,
+          "price": 53.99,
           "url": "https://www.walmart.com/ip/20754418655",
           "since": "2026-12-12T07:32:59.462556+00:00"
         },
