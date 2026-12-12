@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T07:43:16.152539+00:00",
+  "updated_at": "2026-12-12T07:49:28.811007+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -16,7 +16,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 53.99,
+          "price": 115.37,
           "url": "https://www.walmart.com/ip/20754418655",
           "since": "2026-12-12T07:32:59.462556+00:00"
         },
@@ -499,6 +499,35 @@
           "price": 399.99,
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-styles-may-vary/450768.html",
           "since": "2026-12-09T21:08:20.330859+00:00"
+        },
+        "pokemoncenter": {
+          "state": "unreadable",
+          "reason": "Pok\u00e9mon Center blocks automated visitors"
+        }
+      }
+    },
+    {
+      "id": "auto:robot-or-human",
+      "label": "Robot Or Human?",
+      "auto": true,
+      "msrp": null,
+      "market": null,
+      "market_updated_at": null,
+      "market_url": null,
+      "retailers": {
+        "target": {
+          "state": "not_tracked"
+        },
+        "walmart": {
+          "state": "unreadable",
+          "url": "https://www.walmart.com/ip/Pokemon-151-Ultra-Premium-Collection-Box/3606845180",
+          "reason": "blocked"
+        },
+        "bestbuy": {
+          "state": "not_tracked"
+        },
+        "gamestop": {
+          "state": "not_tracked"
         },
         "pokemoncenter": {
           "state": "unreadable",
