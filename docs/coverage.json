@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T08:19:15.151674+00:00",
+  "updated_at": "2026-12-12T08:24:19.894427+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -16,7 +16,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 20.99,
+          "price": 39.99,
           "url": "https://www.walmart.com/ip/20754418655",
           "since": "2026-12-12T07:32:59.462556+00:00"
         },
@@ -113,7 +113,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 39.99,
+          "price": 54.95,
           "url": "https://www.walmart.com/ip/20161351456",
           "since": "2026-12-12T07:32:59.462556+00:00"
         },
@@ -292,7 +292,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 39.99,
+          "price": 17.99,
           "url": "https://www.walmart.com/ip/15718673510",
           "since": "2026-12-12T07:32:59.462556+00:00"
         },
