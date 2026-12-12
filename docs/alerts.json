@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "ts": "2026-12-12T14:28:18.586655+00:00",
+    "detected_at": "2026-12-12T14:28:18.586655+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-12T14:43:18.586655+00:00",
+    "kind": "stock",
+    "retailer": "walmart",
+    "title": "Pok\u00e9mon, TCG: 30th Celebration Elite Trainer Box, 9 Booster Packs - Walmart.com",
+    "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": null,
+    "msrp": 49.99,
+    "signal": "browser",
+    "stores": []
+  },
+  {
+    "ts": "2026-12-12T14:28:18.586655+00:00",
+    "detected_at": "2026-12-12T14:28:18.586655+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-12T14:43:18.586655+00:00",
+    "kind": "stock",
+    "retailer": "walmart",
+    "title": "Pokemon Trading Card Games Mega Evolution 5 Pitch Black Elite Trainer Box - Walmart.com",
+    "url": "https://www.walmart.com/ip/20161351456",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": null,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  }
+]
