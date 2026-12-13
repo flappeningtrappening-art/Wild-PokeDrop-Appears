@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T00:16:23.075326+00:00",
+  "updated_at": "2026-12-13T00:19:47.227567+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -16,9 +16,9 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": null,
-          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box-ETB/20754418655",
-          "since": "2026-12-12T22:22:29.565323+00:00"
+          "price": 53.99,
+          "url": "https://www.walmart.com/ip/20754418655",
+          "since": "2026-12-13T00:16:59.335441+00:00"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -112,7 +112,10 @@
           "url": "https://www.target.com/p/-/A-1011483406"
         },
         "walmart": {
-          "state": "not_tracked"
+          "state": "in_stock",
+          "price": 53.99,
+          "url": "https://www.walmart.com/ip/20161351456",
+          "since": "2026-12-13T00:16:59.335441+00:00"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -287,9 +290,10 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "unreadable",
-          "url": "https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207",
-          "reason": "blocked"
+          "state": "in_stock",
+          "price": 53.99,
+          "url": "https://www.walmart.com/ip/15718673510",
+          "since": "2026-12-13T00:16:59.335441+00:00"
         },
         "bestbuy": {
           "state": "not_tracked"
@@ -502,6 +506,36 @@
       }
     },
     {
+      "id": "auto:151-ultra-premium-collection-box",
+      "label": "151 Ultra Premium Collection Box",
+      "auto": true,
+      "msrp": null,
+      "market": null,
+      "market_updated_at": null,
+      "market_url": null,
+      "retailers": {
+        "target": {
+          "state": "not_tracked"
+        },
+        "walmart": {
+          "state": "in_stock",
+          "price": 449.99,
+          "url": "https://www.walmart.com/ip/Pokemon-151-Ultra-Premium-Collection-Box/3606845180",
+          "since": "2026-12-13T00:16:59.335441+00:00"
+        },
+        "bestbuy": {
+          "state": "not_tracked"
+        },
+        "gamestop": {
+          "state": "not_tracked"
+        },
+        "pokemoncenter": {
+          "state": "unreadable",
+          "reason": "Pok\u00e9mon Center blocks automated visitors"
+        }
+      }
+    },
+    {
       "id": "auto:robot-or-human",
       "label": "Robot Or Human?",
       "auto": true,
@@ -515,7 +549,7 @@
         },
         "walmart": {
           "state": "unreadable",
-          "url": "https://www.walmart.com/ip/Pokemon-151-Ultra-Premium-Collection-Box/3606845180",
+          "url": "https://www.walmart.com/ip/Pokemon-Trading-Card-Games-Scarlet-Violet-151-Ultra-Premium-Collection-16-Booster-Packs-from-Pok-mon-Tcg-Scarlet-Violet-151/3100716488",
           "reason": "blocked"
         },
         "bestbuy": {
