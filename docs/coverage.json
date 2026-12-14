@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T04:16:29.240419+00:00",
+  "updated_at": "2026-12-14T04:16:47.949393+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -460,9 +460,9 @@
         },
         "gamestop": {
           "state": "in_stock",
-          "price": 499.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-tcg-30th-celebration-bundle-with-1-ultra-premium-collection-style-may-vary-24-inch-mew-plush/453744.html",
-          "since": "2026-12-10T18:17:01.751586+00:00"
+          "price": 399.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-styles-may-vary/450768.html",
+          "since": "2026-12-14T04:16:43.359571+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -491,9 +491,9 @@
         },
         "gamestop": {
           "state": "in_stock",
-          "price": 499.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-tcg-30th-celebration-bundle-with-1-ultra-premium-collection-style-may-vary-24-inch-mew-plush/453744.html",
-          "since": "2026-12-10T18:17:01.751586+00:00"
+          "price": 399.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-styles-may-vary/450768.html",
+          "since": "2026-12-14T04:16:43.359571+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
