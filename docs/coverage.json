@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T17:06:54.064475+00:00",
+  "updated_at": "2026-12-15T17:07:32.349364+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -151,9 +151,10 @@
           "reason": "error"
         },
         "gamestop": {
-          "state": "out",
+          "state": "in_stock",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-perfect-order-elite-trainer-box/20031957.html"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-perfect-order-elite-trainer-box/438990.html",
+          "since": "2026-12-15T17:07:21.209303+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -295,9 +296,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "gone",
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-destined-rivals-elite-trainer-box/20021586.html",
-          "reason": "http_410"
+          "state": "out",
+          "price": 99.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-destined-rivals-elite-trainer-box/20021586.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
@@ -403,9 +404,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "gone",
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html",
-          "reason": "http_410"
+          "state": "out",
+          "price": 59.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
