@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-16T12:50:23.650006+00:00",
+    "detected_at": "2026-12-16T12:50:23.650006+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-16T13:05:23.650006+00:00",
+    "kind": "stock",
+    "retailer": "gamestop",
+    "title": "Pokemon Trading Card Game: Delta Reign Elite Trainer Box | GameStop",
+    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/450739.html",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 99.99,
+    "msrp": null,
+    "signal": "page",
+    "stores": []
+  }
+]
