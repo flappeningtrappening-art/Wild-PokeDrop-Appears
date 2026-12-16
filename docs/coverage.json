@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T12:57:55.371512+00:00",
+  "updated_at": "2026-12-16T13:04:45.608181+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -120,10 +120,9 @@
           "since": "2026-12-14T23:14:13.700719+00:00"
         },
         "gamestop": {
-          "state": "in_stock",
-          "price": 99.99,
+          "state": "unreadable",
           "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-pitch-black-elite-trainer-box/445744.html",
-          "since": "2026-12-15T18:18:28.779828+00:00"
+          "reason": "error"
         },
         "pokemoncenter": {
           "state": "unreadable",
