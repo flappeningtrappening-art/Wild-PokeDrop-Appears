@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T12:19:55.671160+00:00",
+  "updated_at": "2026-12-16T12:20:51.537403+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -86,9 +86,10 @@
           "reason": "error"
         },
         "gamestop": {
-          "state": "out",
+          "state": "in_stock",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/20033749.html"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-chaos-rising-elite-trainer-box/443858.html",
+          "since": "2026-12-16T12:20:45.926337+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
