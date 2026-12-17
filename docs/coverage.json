@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T17:14:42.791044+00:00",
+  "updated_at": "2026-12-17T17:20:02.281694+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -265,10 +265,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "in_stock",
+          "state": "out",
           "price": 179.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-prismatic-evolutions-elite-trainer-box/417631.html",
-          "since": "2026-12-15T18:18:28.779828+00:00"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-prismatic-evolutions-elite-trainer-box/20018505.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
