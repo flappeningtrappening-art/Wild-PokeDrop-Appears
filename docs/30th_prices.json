@@ -532,5 +532,6 @@
     "flagged": [],
     "missing": [],
     "total": 21
-  }
+  },
+  "last_error": "ReadTimeout: HTTPSConnectionPool(host='mp-search-api.tcgplayer.com', port=443): Read timed out. (read timeout=25)"
 }
