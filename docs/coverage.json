@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:12:09.793172+00:00",
+  "updated_at": "2026-12-20T15:17:28.873569+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -403,9 +403,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "out",
-          "price": 59.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html"
+          "state": "unreadable",
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html",
+          "reason": "error"
         },
         "pokemoncenter": {
           "state": "unreadable",
