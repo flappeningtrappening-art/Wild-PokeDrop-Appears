@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-20T03:29:31.512760+00:00",
+    "detected_at": "2026-12-20T03:29:31.512760+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-20T03:44:31.512760+00:00",
+    "kind": "stock",
+    "retailer": "walmart",
+    "title": "Free Shipping! Pokemon Trading Card Game Scarlet & Violet Destined Rivals Elite Trainer Box - Walmart.com",
+    "url": "https://www.walmart.com/ip/15718673510",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": null,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  }
+]
