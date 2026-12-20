@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T03:19:46.807849+00:00",
+  "updated_at": "2026-12-20T03:24:55.139204+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -25,10 +25,9 @@
           "reason": "error"
         },
         "gamestop": {
-          "state": "in_stock",
+          "state": "out",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-elite-trainer-box/449048.html",
-          "since": "2026-12-17T01:33:43.610067+00:00"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-elite-trainer-box/20036324.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
