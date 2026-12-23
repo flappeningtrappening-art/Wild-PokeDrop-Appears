@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23T05:42:46.074408+00:00",
+  "updated_at": "2026-12-23T05:46:40.205931+00:00",
   "rows": [
     {
       "id": "30th-celebration",
       "label": "30th Celebration",
       "msrp": 49.99,
-      "market": 120.86,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market": 120.27,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/704143",
       "retailers": {
         "target": {
@@ -16,7 +16,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 119.0,
+          "price": null,
           "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
           "since": "2026-12-22T06:56:08.692772+00:00"
         },
@@ -41,8 +41,8 @@
       "id": "delta-reign",
       "label": "Delta Reign",
       "msrp": null,
-      "market": 64.25,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market": 63.73,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/712102",
       "retailers": {
         "target": {
@@ -73,7 +73,7 @@
       "label": "Chaos Rising",
       "msrp": null,
       "market": 68.48,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/684450",
       "retailers": {
         "target": {
@@ -104,7 +104,7 @@
       "label": "Pitch Black",
       "msrp": null,
       "market": 71.96,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/692947",
       "retailers": {
         "target": {
@@ -137,7 +137,7 @@
       "label": "Perfect Order",
       "msrp": null,
       "market": 60.7,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/672401",
       "retailers": {
         "target": {
@@ -168,7 +168,7 @@
       "label": "Ascended Heroes",
       "msrp": null,
       "market": 136.83,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/668496",
       "retailers": {
         "target": {
@@ -195,8 +195,8 @@
       "id": "phantasmal-flames",
       "label": "Phantasmal Flames",
       "msrp": null,
-      "market": 162.69,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market": 162.1,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/654136",
       "retailers": {
         "target": {
@@ -223,9 +223,9 @@
       "id": "mega-evolution",
       "label": "Mega Evolution",
       "msrp": null,
-      "market": 120.95,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
-      "market_url": "https://www.tcgplayer.com/product/648394",
+      "market": 119.67,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
+      "market_url": "https://www.tcgplayer.com/product/644279",
       "retailers": {
         "target": {
           "state": "not_tracked"
@@ -253,7 +253,7 @@
       "label": "Prismatic Evolutions",
       "msrp": null,
       "market": 136.74,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/593355",
       "retailers": {
         "target": {
@@ -281,8 +281,8 @@
       "id": "destined-rivals",
       "label": "Destined Rivals",
       "msrp": null,
-      "market": 114.41,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market": 113.76,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/624676",
       "retailers": {
         "target": {
@@ -311,8 +311,8 @@
       "id": "black-bolt",
       "label": "Black Bolt",
       "msrp": null,
-      "market": 162.72,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market": 163.47,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/630686",
       "retailers": {
         "target": {
@@ -338,7 +338,7 @@
       "label": "White Flare",
       "msrp": null,
       "market": 148.13,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/630689",
       "retailers": {
         "target": {
@@ -366,7 +366,7 @@
       "label": "Journey Together",
       "msrp": null,
       "market": 138.54,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/610930",
       "retailers": {
         "target": {
@@ -392,7 +392,7 @@
       "label": "Surging Sparks",
       "msrp": null,
       "market": 145.94,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/565630",
       "retailers": {
         "target": {
@@ -420,7 +420,7 @@
       "label": "151",
       "msrp": null,
       "market": 485.32,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/503313",
       "retailers": {
         "target": {
@@ -446,7 +446,7 @@
       "label": "30th Celebration UPC (Day, Espeon)",
       "msrp": 179.99,
       "market": 326.32,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/704190",
       "retailers": {
         "target": {
@@ -476,8 +476,8 @@
       "id": "30th-upc-night",
       "label": "30th Celebration UPC (Night, Umbreon)",
       "msrp": 179.99,
-      "market": 349.2,
-      "market_updated_at": "2026-12-23T05:31:00.252909+00:00",
+      "market": 349.32,
+      "market_updated_at": "2026-12-23T05:43:09.133607+00:00",
       "market_url": "https://www.tcgplayer.com/product/704191",
       "retailers": {
         "target": {
