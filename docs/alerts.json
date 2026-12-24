@@ -15,22 +15,5 @@
     "msrp": null,
     "signal": "page",
     "stores": []
-  },
-  {
-    "ts": "2026-12-24T15:47:06.208084+00:00",
-    "detected_at": "2026-12-24T15:47:06.208084+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-24T16:02:06.208084+00:00",
-    "kind": "stock",
-    "retailer": "gamestop",
-    "title": "Pokemon Trading Card Game: Prismatic Evolutions Elite Trainer Box and Clear Display Acrylic Case Bundle | GameStop",
-    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-prismatic-evolutions-elite-trainer-box-and-clear-display-acrylic-case-bundle/454504.html",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 179.99,
-    "msrp": null,
-    "signal": "page",
-    "stores": []
   }
 ]
