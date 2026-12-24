@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-24T09:16:43.496587+00:00",
+    "detected_at": "2026-12-24T09:16:43.496587+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-24T09:31:43.496587+00:00",
+    "kind": "stock",
+    "retailer": "gamestop",
+    "title": "Pokemon Trading Card Game: Perfect Order Elite Trainer Box | GameStop",
+    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-perfect-order-elite-trainer-box/438990.html",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": 99.99,
+    "msrp": null,
+    "signal": "page",
+    "stores": []
+  }
+]
