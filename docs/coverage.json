@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T15:57:43.696694+00:00",
+  "updated_at": "2026-12-24T15:58:18.098392+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -237,9 +237,9 @@
         },
         "gamestop": {
           "state": "in_stock",
-          "price": 119.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-elite-trainer-box/428260.html",
-          "since": "2026-12-22T07:39:18.566824+00:00"
+          "price": 89.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-flowing-fists-elite-trainer-box/454725.html",
+          "since": "2026-12-24T15:58:11.439747+00:00"
         },
         "pokemoncenter": {
           "state": "unreadable",
