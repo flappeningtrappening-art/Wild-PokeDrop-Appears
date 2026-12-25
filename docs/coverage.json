@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T03:25:36.720557+00:00",
+  "updated_at": "2026-12-25T03:32:13.989525+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -10,7 +10,9 @@
       "market_url": "https://www.tcgplayer.com/product/704143",
       "retailers": {
         "target": {
-          "state": "not_tracked"
+          "state": "out",
+          "price": null,
+          "url": "https://www.target.com/p/-/A-1010892076"
         },
         "walmart": {
           "state": "unreadable",
@@ -105,7 +107,9 @@
       "market_url": "https://www.tcgplayer.com/product/692947",
       "retailers": {
         "target": {
-          "state": "not_tracked"
+          "state": "out",
+          "price": null,
+          "url": "https://www.target.com/p/-/A-1011483406"
         },
         "walmart": {
           "state": "not_tracked"
