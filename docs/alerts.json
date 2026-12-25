@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "ts": "2026-12-25T22:20:03.638873+00:00",
+    "detected_at": "2026-12-25T22:20:03.638873+00:00",
+    "posted_at": null,
+    "expires_at": "2026-12-25T22:35:03.638873+00:00",
+    "kind": "stock",
+    "retailer": "walmart",
+    "title": "Pok\u00e9mon TCG: Mega Evolution\u2014Pitch Black Elite Trainer Box - Walmart.com",
+    "url": "https://www.walmart.com/ip/20161351456",
+    "verified": true,
+    "stock": true,
+    "online": true,
+    "price": null,
+    "msrp": null,
+    "signal": "browser",
+    "stores": []
+  }
+]
