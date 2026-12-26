@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T01:01:28.991957+00:00",
+  "updated_at": "2026-12-26T01:06:44.511420+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -15,10 +15,9 @@
           "url": "https://www.target.com/p/-/A-1010892076"
         },
         "walmart": {
-          "state": "in_stock",
-          "price": 124.99,
-          "url": "https://www.walmart.com/ip/20754418655",
-          "since": "2026-12-26T00:56:22.265445+00:00"
+          "state": "unreadable",
+          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
+          "reason": "blocked"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -290,10 +289,9 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "in_stock",
-          "price": 119.99,
-          "url": "https://www.walmart.com/ip/15718673510",
-          "since": "2026-12-26T00:56:22.265445+00:00"
+          "state": "unreadable",
+          "url": "https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207",
+          "reason": "blocked"
         },
         "bestbuy": {
           "state": "not_tracked"
