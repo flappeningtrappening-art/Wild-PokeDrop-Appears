@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T02:08:56.360480+00:00",
+  "updated_at": "2026-12-26T02:10:26.758172+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -16,7 +16,7 @@
         },
         "walmart": {
           "state": "in_stock",
-          "price": 119.0,
+          "price": null,
           "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
           "since": "2026-12-26T01:58:16.141212+00:00"
         },
