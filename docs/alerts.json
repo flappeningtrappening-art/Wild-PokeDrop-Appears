@@ -15,22 +15,5 @@
     "msrp": 49.99,
     "signal": "structured",
     "stores": []
-  },
-  {
-    "ts": "2026-12-26T01:47:57.938410+00:00",
-    "detected_at": "2026-12-26T01:47:57.938410+00:00",
-    "posted_at": null,
-    "expires_at": "2026-12-26T02:02:57.938410+00:00",
-    "kind": "stock",
-    "retailer": "gamestop",
-    "title": "Pokemon Trading Card Game: Mega Evolution Elite Trainer Box | GameStop",
-    "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-mega-evolution-elite-trainer-box/428260.html",
-    "verified": true,
-    "stock": true,
-    "online": true,
-    "price": 119.99,
-    "msrp": null,
-    "signal": "page",
-    "stores": []
   }
 ]
