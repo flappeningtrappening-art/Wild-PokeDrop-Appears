@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T18:48:18.538096+00:00",
+  "updated_at": "2026-12-26T18:52:25.762260+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -56,10 +56,9 @@
           "reason": "error"
         },
         "gamestop": {
-          "state": "in_stock",
+          "state": "out",
           "price": 99.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/450739.html",
-          "since": "2026-12-16T12:50:23.650006+00:00"
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-delta-reign-elite-trainer-box/20037568.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
