@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T21:07:42.521796+00:00",
+  "updated_at": "2026-12-27T21:12:59.204161+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -15,9 +15,9 @@
           "url": "https://www.target.com/p/-/A-1010892076"
         },
         "walmart": {
-          "state": "unreadable",
-          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
-          "reason": "blocked"
+          "state": "out",
+          "price": 119.0,
+          "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221"
         },
         "bestbuy": {
           "state": "unreadable",
