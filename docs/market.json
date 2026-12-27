@@ -5,51 +5,51 @@
     "listings": 231,
     "name": "Pitch Black Elite Trainer Box",
     "product_id": 692947,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "30th-etb": {
-    "market": 128.97,
+    "market": 129.13,
     "low": 5.99,
     "listings": 394,
     "name": "30th Celebration Elite Trainer Box",
     "product_id": 704143,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:destined rivals elite trainer box": {
-    "market": 119.69,
+    "market": 120.01,
     "low": 83.67,
-    "listings": 161,
+    "listings": 162,
     "name": "Destined Rivals Elite Trainer Box",
     "product_id": 624676,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "watch:30th-celebration": {
-    "market": 128.97,
+    "market": 129.13,
     "low": 5.99,
     "listings": 394,
     "name": "30th Celebration Elite Trainer Box",
     "product_id": 704143,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "30th Celebration",
     "msrp": 49.99
   },
   "watch:delta-reign": {
-    "market": 72.45,
+    "market": 72.68,
     "low": 59.98,
     "listings": 205,
     "name": "Delta Reign Elite Trainer Box",
     "product_id": 712102,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Delta Reign",
     "msrp": null
   },
   "watch:chaos-rising": {
-    "market": 68.82,
-    "low": 1.0,
+    "market": 69.63,
+    "low": 50.0,
     "listings": 303,
     "name": "Chaos Rising Elite Trainer Box",
     "product_id": 684450,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Chaos Rising",
     "msrp": null
   },
@@ -59,7 +59,7 @@
     "listings": 231,
     "name": "Pitch Black Elite Trainer Box",
     "product_id": 692947,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Pitch Black",
     "msrp": null
   },
@@ -69,7 +69,7 @@
     "listings": 294,
     "name": "Perfect Order Elite Trainer Box",
     "product_id": 672401,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Perfect Order",
     "msrp": null
   },
@@ -79,7 +79,7 @@
     "listings": 240,
     "name": "Ascended Heroes Elite Trainer Box",
     "product_id": 668496,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Ascended Heroes",
     "msrp": null
   },
@@ -89,7 +89,7 @@
     "listings": 48,
     "name": "Phantasmal Flames Elite Trainer Box",
     "product_id": 654136,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Phantasmal Flames",
     "msrp": null
   },
@@ -99,7 +99,7 @@
     "listings": 61,
     "name": "Mega Evolution Elite Trainer Box [Mega Gardevoir]",
     "product_id": 644279,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Mega Evolution",
     "msrp": null
   },
@@ -109,17 +109,17 @@
     "listings": 226,
     "name": "Prismatic Evolutions Elite Trainer Box",
     "product_id": 593355,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Prismatic Evolutions",
     "msrp": null
   },
   "watch:destined-rivals": {
-    "market": 119.69,
+    "market": 120.01,
     "low": 83.67,
-    "listings": 161,
+    "listings": 162,
     "name": "Destined Rivals Elite Trainer Box",
     "product_id": 624676,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Destined Rivals",
     "msrp": null
   },
@@ -129,7 +129,7 @@
     "listings": 53,
     "name": "Black Bolt Elite Trainer Box",
     "product_id": 630686,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Black Bolt",
     "msrp": null
   },
@@ -139,27 +139,27 @@
     "listings": 57,
     "name": "White Flare Elite Trainer Box",
     "product_id": 630689,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "White Flare",
     "msrp": null
   },
   "watch:journey-together": {
     "market": 136.49,
-    "low": 129.99,
+    "low": 125.99,
     "listings": 53,
     "name": "Journey Together Elite Trainer Box",
     "product_id": 610930,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Journey Together",
     "msrp": null
   },
   "watch:surging-sparks": {
-    "market": 147.9,
+    "market": 148.9,
     "low": 71.85,
     "listings": 66,
     "name": "Surging Sparks Elite Trainer Box",
     "product_id": 565630,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "Surging Sparks",
     "msrp": null
   },
@@ -169,25 +169,25 @@
     "listings": 42,
     "name": "151 Elite Trainer Box",
     "product_id": 503313,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "151",
     "msrp": null
   },
   "auto:chaos rising elite trainer box": {
-    "market": 68.82,
-    "low": 1.0,
+    "market": 69.63,
+    "low": 50.0,
     "listings": 303,
     "name": "Chaos Rising Elite Trainer Box",
     "product_id": 684450,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:delta reign elite trainer box": {
-    "market": 72.45,
+    "market": 72.68,
     "low": 59.98,
     "listings": 205,
     "name": "Delta Reign Elite Trainer Box",
     "product_id": 712102,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:prismatic evolutions elite trainer box": {
     "market": 148.94,
@@ -195,7 +195,7 @@
     "listings": 226,
     "name": "Prismatic Evolutions Elite Trainer Box",
     "product_id": 593355,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:phantasmal flames elite trainer box": {
     "market": 163.02,
@@ -203,7 +203,7 @@
     "listings": 48,
     "name": "Phantasmal Flames Elite Trainer Box",
     "product_id": 654136,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:perfect order elite trainer box": {
     "market": 63.0,
@@ -211,7 +211,7 @@
     "listings": 294,
     "name": "Perfect Order Elite Trainer Box",
     "product_id": 672401,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:ascended heroes elite trainer box": {
     "market": 133.74,
@@ -219,15 +219,15 @@
     "listings": 240,
     "name": "Ascended Heroes Elite Trainer Box",
     "product_id": 668496,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:elite trainer box": {
-    "market": 294.41,
-    "low": 299.99,
-    "listings": 67,
-    "name": "Celebrations Elite Trainer Box",
-    "product_id": 242811,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "market": 486.62,
+    "low": 485.0,
+    "listings": 42,
+    "name": "151 Elite Trainer Box",
+    "product_id": 503313,
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:white flare elite trainer box": {
     "market": 154.55,
@@ -235,23 +235,23 @@
     "listings": 57,
     "name": "White Flare Elite Trainer Box",
     "product_id": 630689,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:surging sparks elite trainer box": {
-    "market": 147.9,
+    "market": 148.9,
     "low": 71.85,
     "listings": 66,
     "name": "Surging Sparks Elite Trainer Box",
     "product_id": 565630,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "watch:30th-upc-day": {
-    "market": 323.92,
+    "market": 324.2,
     "low": 14.0,
     "listings": 176,
     "name": "30th Celebration Ultra-Premium Collection [Day]",
     "product_id": 704190,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "30th Celebration UPC (Day, Espeon)",
     "msrp": 179.99
   },
@@ -261,7 +261,7 @@
     "listings": 163,
     "name": "30th Celebration Ultra-Premium Collection [Night]",
     "product_id": 704191,
-    "updated_at": "2026-12-27T19:39:17.737457+00:00",
+    "updated_at": "2026-12-27T19:51:21.554332+00:00",
     "label": "30th Celebration UPC (Night, Umbreon)",
     "msrp": 179.99
   },
@@ -271,22 +271,22 @@
     "listings": 231,
     "name": "Pitch Black Elite Trainer Box",
     "product_id": 692947,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:30th celebration elite trainer box": {
-    "market": 128.97,
+    "market": 129.13,
     "low": 5.99,
     "listings": 394,
     "name": "30th Celebration Elite Trainer Box",
     "product_id": 704143,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   },
   "auto:flowing fists elite trainer box": {
-    "market": 71.66,
+    "market": 71.65,
     "low": 71.62,
     "listings": 31,
     "name": "Flowing Fists Elite Trainer Box",
     "product_id": 735050,
-    "updated_at": "2026-12-27T19:38:57.450118+00:00"
+    "updated_at": "2026-12-27T19:51:01.096581+00:00"
   }
 }
