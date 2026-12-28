@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T17:49:19.537748+00:00",
+  "updated_at": "2026-12-28T17:54:38.954890+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -291,9 +291,9 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "out",
-          "price": null,
-          "url": "https://www.walmart.com/ip/15718673510"
+          "state": "unreadable",
+          "url": "https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207",
+          "reason": "blocked"
         },
         "bestbuy": {
           "state": "not_tracked"
@@ -407,9 +407,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "gone",
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html",
-          "reason": "http_410"
+          "state": "out",
+          "price": 59.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
