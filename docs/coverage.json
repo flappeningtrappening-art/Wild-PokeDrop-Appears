@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T04:15:58.664374+00:00",
+  "updated_at": "2026-12-28T04:22:57.702648+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -20,9 +20,10 @@
           "reason": "blocked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": null,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "error"
+          "since": "2026-12-28T04:20:33.458376+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -84,7 +85,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-chaos-rising-elite-trainer-box/JJG2TL34RT",
-          "reason": "error"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
@@ -115,9 +116,10 @@
           "state": "not_tracked"
         },
         "bestbuy": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": 101.99,
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-mega-evolution-pitch-black-elite-trainer-box/JJG2TL8J45",
-          "reason": "error"
+          "since": "2026-12-28T04:20:33.458376+00:00"
         },
         "gamestop": {
           "state": "in_stock",
@@ -457,7 +459,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "error"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
@@ -488,7 +490,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "error"
+          "reason": "no_signal"
         },
         "gamestop": {
           "state": "in_stock",
