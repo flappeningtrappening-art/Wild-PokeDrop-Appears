@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:37:42.648000+00:00",
+  "updated_at": "2026-12-28T09:44:22.100247+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -113,7 +113,10 @@
           "url": "https://www.target.com/p/-/A-1011483406"
         },
         "walmart": {
-          "state": "not_tracked"
+          "state": "in_stock",
+          "price": null,
+          "url": "https://www.walmart.com/ip/20161351456",
+          "since": "2026-12-28T09:42:15.256194+00:00"
         },
         "bestbuy": {
           "state": "in_stock",
@@ -210,9 +213,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "unreadable",
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-phantasmal-flames-elite-trainer-box/20027391.html",
-          "reason": "error"
+          "state": "out",
+          "price": 74.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-phantasmal-flames-elite-trainer-box/20027391.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
