@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T19:10:30.949045+00:00",
+  "updated_at": "2026-12-28T19:17:09.850511+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -291,9 +291,9 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "out",
-          "price": 69.97,
-          "url": "https://www.walmart.com/ip/15718673510"
+          "state": "unreadable",
+          "url": "https://www.walmart.com/ip/15718673510",
+          "reason": "no_signal"
         },
         "bestbuy": {
           "state": "not_tracked"
