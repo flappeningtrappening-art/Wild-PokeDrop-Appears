@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T17:46:17.271181+00:00",
+  "updated_at": "2026-12-28T17:49:19.537748+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -15,9 +15,10 @@
           "url": "https://www.target.com/p/-/A-1010892076"
         },
         "walmart": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": null,
           "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
-          "reason": "blocked"
+          "since": "2026-12-28T17:49:14.262654+00:00"
         },
         "bestbuy": {
           "state": "unreadable",
@@ -406,9 +407,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "out",
-          "price": 59.99,
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html"
+          "state": "gone",
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-scarlet-and-violet-surging-sparks-elite-trainer-box/20015259.html",
+          "reason": "http_410"
         },
         "pokemoncenter": {
           "state": "unreadable",
