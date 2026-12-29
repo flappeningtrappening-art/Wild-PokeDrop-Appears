@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T17:51:54.546526+00:00",
+  "updated_at": "2026-12-29T17:57:12.614920+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -290,9 +290,9 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "unreadable",
-          "url": "https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207",
-          "reason": "blocked"
+          "state": "out",
+          "price": null,
+          "url": "https://www.walmart.com/ip/15718673510"
         },
         "bestbuy": {
           "state": "not_tracked"
