@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T19:47:41.046349+00:00",
+  "updated_at": "2026-12-29T19:53:23.045326+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -22,7 +22,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "no_signal"
+          "reason": "error"
         },
         "gamestop": {
           "state": "in_stock",
@@ -288,9 +288,9 @@
           "state": "not_tracked"
         },
         "walmart": {
-          "state": "unreadable",
-          "url": "https://business.walmart.com/ip/POKEMON-SV10-DESTINED-RIVALS-D7-ELITE-TRAINER-BOX/19965460207",
-          "reason": "blocked"
+          "state": "out",
+          "price": 69.97,
+          "url": "https://www.walmart.com/ip/15718673510"
         },
         "bestbuy": {
           "state": "not_tracked"
@@ -457,7 +457,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "no_signal"
+          "reason": "error"
         },
         "gamestop": {
           "state": "in_stock",
@@ -488,7 +488,7 @@
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-ultra-premium-collection-day-or-night-1-ultra-premium-collection-per-order-styles-may-vary/JJG2TL8254",
-          "reason": "no_signal"
+          "reason": "error"
         },
         "gamestop": {
           "state": "in_stock",
