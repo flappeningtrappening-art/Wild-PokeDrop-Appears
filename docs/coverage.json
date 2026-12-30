@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T18:17:15.863877+00:00",
+  "updated_at": "2026-12-30T18:21:32.578354+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -181,9 +181,9 @@
           "state": "not_tracked"
         },
         "gamestop": {
-          "state": "unreadable",
-          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-ascended-heroes-elite-trainer-box/437099.html",
-          "reason": "error"
+          "state": "out",
+          "price": 119.99,
+          "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-ascended-heroes-elite-trainer-box/437099.html"
         },
         "pokemoncenter": {
           "state": "unreadable",
