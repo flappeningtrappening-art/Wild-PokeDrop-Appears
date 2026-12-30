@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T09:04:09.481203+00:00",
+  "updated_at": "2026-12-30T09:09:13.264716+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -20,10 +20,9 @@
           "reason": "blocked"
         },
         "bestbuy": {
-          "state": "in_stock",
-          "price": 137.99,
+          "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "since": "2026-12-30T08:55:27.497965+00:00"
+          "reason": "error"
         },
         "gamestop": {
           "state": "in_stock",
