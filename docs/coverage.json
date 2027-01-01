@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T00:08:42.464619+00:00",
+  "updated_at": "2027-01-01T00:13:46.699808+00:00",
   "rows": [
     {
       "id": "30th-celebration",
@@ -15,14 +15,15 @@
           "url": "https://www.target.com/p/-/A-1010892076"
         },
         "walmart": {
-          "state": "unreadable",
+          "state": "in_stock",
+          "price": null,
           "url": "https://www.walmart.com/ip/Pokemon-TCG-30th-Celebration-Elite-Trainer-Box/20640569221",
-          "reason": "blocked"
+          "since": "2027-01-01T00:11:42.279084+00:00"
         },
         "bestbuy": {
           "state": "unreadable",
           "url": "https://www.bestbuy.com/product/pokemon-trading-card-game-30th-celebration-elite-trainer-box/JJG2TL8XCJ",
-          "reason": "no_signal"
+          "reason": "error"
         },
         "gamestop": {
           "state": "in_stock",
